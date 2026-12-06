@@ -24,6 +24,9 @@ jobs:
       - name: تثبيت الحزم
         run: flutter pub get
 
+      - name: اختبار قاموس اللهجات ومعالجة النص
+        run: flutter test
+
       - name: بناء ملف APK (وضع الإصدار)
         run: flutter build apk --release
 

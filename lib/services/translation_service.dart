@@ -98,6 +98,15 @@ class TranslationService {
       actualSource = await detectLanguage(text);
     }
 
+    // Preserve the source register for profanity. For a standalone term that
+    // ML Kit commonly echoes, use the explicit Arabic lexical equivalent.
+    if (actualSource == 'en' && targetLang == 'ar') {
+      final direct = await SlangService.directArabicProfanityTranslation(text);
+      if (direct != null) {
+        return TranslationResult(direct, detectedLang: actualSource);
+      }
+    }
+
     // تطبيع العامية والاختصارات الأمريكية إلى صياغة واضحة قبل الترجمة نفسها،
     // فقط عندما يكون النص الأصلي إنجليزيًا، حتى تُفهَم اللهجة بدقة ولا تُترجَم
     // حرفيًا كلمة بكلمة.
@@ -111,14 +120,55 @@ class TranslationService {
         await ensureLanguageReady(actualSource);
         await ensureLanguageReady(targetLang);
         final translator = _translatorFor(actualSource, targetLang);
-        final result = await translator.translateText(textToTranslate);
+        var result = await translator.translateText(textToTranslate);
+        if (actualSource == 'en' && _sameForEchoCheck(result, textToTranslate)) {
+          try {
+            final online = await _translateOnlineFallback(
+              text: text,
+              sourceLang: actualSource,
+              targetLang: targetLang,
+            );
+            if (!_sameForEchoCheck(online.text, text)) result = online.text;
+          } catch (_) {
+            // Keep the local result and use the lexical fallback below.
+          }
+        }
+        result = await SlangService.replaceEchoedProfanity(
+          sourceText: text,
+          translatedText: result,
+          targetLang: targetLang,
+        );
+        if (actualSource == 'en' && _sameForEchoCheck(result, text)) {
+          final direct = await SlangService.directArabicProfanityTranslation(text);
+          if (direct != null) result = direct;
+        }
         return TranslationResult(result, detectedLang: actualSource);
       } catch (_) {
         // تجاهل الخطأ والانتقال للاحتياطي عبر الإنترنت أدناه بصمت
       }
     }
-    return _translateOnlineFallback(
-        text: textToTranslate, sourceLang: actualSource, targetLang: targetLang);
+    final online = await _translateOnlineFallback(
+      text: textToTranslate,
+      sourceLang: actualSource,
+      targetLang: targetLang,
+    );
+    var result = await SlangService.replaceEchoedProfanity(
+      sourceText: text,
+      translatedText: online.text,
+      targetLang: targetLang,
+    );
+    if (actualSource == 'en' && _sameForEchoCheck(result, text)) {
+      final direct = await SlangService.directArabicProfanityTranslation(text);
+      if (direct != null) result = direct;
+    }
+    return TranslationResult(result, detectedLang: actualSource);
+  }
+
+  static bool _sameForEchoCheck(String first, String second) {
+    String normalize(String value) => value
+        .toLowerCase()
+        .replaceAll(RegExp(r'[\s.,!?;:…"“”\u0027()\[\]{}-]+'), '');
+    return normalize(first) == normalize(second);
   }
 
   /// يقسّم النصوص الطويلة جدًا (مستندات بآلاف الصفحات) إلى دفعات آمنة،
