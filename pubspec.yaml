@@ -27,7 +27,7 @@ dependencies:
   path_provider: ^2.1.4
   archive: ^3.6.1
   xml: ^6.5.0
-  syncfusion_flutter_pdf: ^27.2.5
+  syncfusion_flutter_pdf: ^31.1.19
   share_plus: ^10.1.2
   pdf: ^3.11.1
   printing: ^5.13.4
