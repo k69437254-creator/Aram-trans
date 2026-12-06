@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
+import 'wiktionary_service.dart';
 
 /// Normalizes American colloquialisms and abbreviations before ML Kit.
 /// The bundled glossary contains term definitions and compact context cues;
@@ -113,7 +114,7 @@ class SlangService {
     }
 
     output.write(text.substring(cursor));
-    return output.toString();
+    return WiktionaryService.expandLabeledColloquialisms(output.toString());
   }
 
   static _Entry _selectSense(

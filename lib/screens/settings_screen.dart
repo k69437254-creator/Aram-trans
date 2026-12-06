@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/theme.dart';
 import '../core/constants.dart';
 import '../services/translation_service.dart';
+import '../services/wiktionary_service.dart';
 import '../widgets/gradient_background.dart';
 import '../widgets/language_selector.dart';
 
@@ -18,11 +20,97 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _downloading = false;
   double _downloadProgress = 0;
   String _downloadStatus = '';
+  bool _dictionaryDownloading = false;
+  bool _dictionaryInstalled = false;
+  int _dictionaryReceivedBytes = 0;
+  int _dictionaryTotalBytes = WiktionaryService.expectedArchiveBytes;
+  int? _dictionaryInstalledBytes;
+  String _dictionaryStatus = '';
 
   @override
   void initState() {
     super.initState();
     _load();
+    _refreshDictionaryStatus();
+  }
+
+  Future<void> _refreshDictionaryStatus() async {
+    final installed = await WiktionaryService.isInstalled();
+    final bytes = await WiktionaryService.installedBytes();
+    if (!mounted) return;
+    setState(() {
+      _dictionaryInstalled = installed;
+      _dictionaryInstalledBytes = bytes;
+    });
+  }
+
+  Future<void> _downloadDictionary() async {
+    setState(() {
+      _dictionaryDownloading = true;
+      _dictionaryReceivedBytes = 0;
+      _dictionaryTotalBytes = WiktionaryService.expectedArchiveBytes;
+      _dictionaryStatus = 'جارٍ بدء تنزيل حزمة القاموس…';
+    });
+    try {
+      await WiktionaryService.downloadPack(
+        onProgress: (received, total) {
+          if (!mounted) return;
+          setState(() {
+            _dictionaryReceivedBytes = received;
+            if (total > 0) _dictionaryTotalBytes = total;
+          });
+        },
+        onStatus: (status) {
+          if (mounted) setState(() => _dictionaryStatus = status);
+        },
+      );
+      await _refreshDictionaryStatus();
+      if (mounted) setState(() => _dictionaryStatus = 'اكتمل تنزيل القاموس وتثبيته.');
+    } catch (error) {
+      if (mounted) setState(() => _dictionaryStatus = 'تعذّر تنزيل القاموس: $error');
+    } finally {
+      if (mounted) setState(() => _dictionaryDownloading = false);
+    }
+  }
+
+  Future<void> _deleteDictionary() async {
+    try {
+      await WiktionaryService.deletePack();
+      await _refreshDictionaryStatus();
+      if (mounted) setState(() => _dictionaryStatus = 'تم حذف القاموس وتحرير مساحة التخزين.');
+    } catch (error) {
+      if (mounted) setState(() => _dictionaryStatus = 'تعذّر حذف القاموس: $error');
+    }
+  }
+
+  String _formatBytes(int? bytes) {
+    if (bytes == null || bytes <= 0) return 'غير معروف بعد';
+    if (bytes >= 1024 * 1024 * 1024) {
+      return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} غيغابايت';
+    }
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(0)} ميغابايت';
+  }
+
+  Future<void> _showDictionaryLicense() async {
+    final notice = await rootBundle.loadString('assets/data/WIKTIONARY_DATA_NOTICE.md');
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('مصدر القاموس وترخيصه'),
+        content: SizedBox(
+          width: double.maxFinite,
+          height: 320,
+          child: SingleChildScrollView(child: SelectableText(notice)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('إغلاق'),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _load() async {
@@ -70,7 +158,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: GradientBackground(
-        child: Padding(
+        child: SingleChildScrollView(
+          child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,7 +243,83 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const SizedBox(height: 8),
                 Text(_downloadStatus, style: const TextStyle(color: AppColors.textMuted, fontSize: 12.5)),
               ],
+              const SizedBox(height: 28),
+              const Text('قاموس Wiktionary الاختياري',
+                  style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 6),
+              const Text(
+                'يوفر تعريفات إنجليزية عامة وسياقات استعمال، وليس كل محتواه عامية أمريكية. '
+                'مصدره لقطة 21 نوفمبر 2025. الحزمة تضم 2,009,043 سجلًا إجمالًا: '
+                '1,381,485 تعريفًا و627,558 ربطًا للصيغ، تشمل 622,360 صيغة فريدة؛ وليست مليوني تعريف مستقل. '
+                'يُنزل كملف منفصل عن APK ولا يُحمّل تلقائياً. اتصال الإنترنت مطلوب للتنزيل.',
+                style: TextStyle(color: AppColors.textMuted, fontSize: 12.5),
+              ),
+              TextButton.icon(
+                onPressed: _showDictionaryLicense,
+                icon: const Icon(Icons.info_outline_rounded, size: 18),
+                label: const Text('مصدر البيانات والإسناد والترخيص'),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'حجم التنزيل المضغوط: ${_formatBytes(WiktionaryService.expectedArchiveBytes)} '
+                '(نحو 97.5 MiB، تنزيل منفصل عن APK)',
+                style: const TextStyle(color: AppColors.textMuted, fontSize: 12.5),
+              ),
+              Text(
+                'الحجم التقريبي بعد التثبيت: ${_formatBytes(WiktionaryService.expectedDatabaseBytes)}',
+                style: const TextStyle(color: AppColors.textMuted, fontSize: 12.5),
+              ),
+              if (_dictionaryInstalledBytes != null)
+                Text(
+                  'المساحة المستخدمة بعد التثبيت: ${_formatBytes(_dictionaryInstalledBytes)}',
+                  style: const TextStyle(color: AppColors.textMuted, fontSize: 12.5),
+                ),
+              const SizedBox(height: 10),
+              ElevatedButton.icon(
+                onPressed: _dictionaryDownloading ||
+                        _dictionaryInstalled
+                    ? null
+                    : _downloadDictionary,
+                icon: const Icon(Icons.menu_book_rounded),
+                label: Text(_dictionaryInstalled
+                    ? 'القاموس مثبت بالفعل'
+                    : _dictionaryDownloading
+                        ? 'جارٍ تنزيل القاموس…'
+                        : 'تنزيل قاموس Wiktionary'),
+              ),
+              if (_dictionaryInstalled) ...[
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: _dictionaryDownloading ? null : _deleteDictionary,
+                  icon: const Icon(Icons.delete_outline_rounded),
+                  label: const Text('حذف القاموس وتحرير المساحة'),
+                ),
+              ],
+              if (_dictionaryDownloading) ...[
+                const SizedBox(height: 10),
+                LinearProgressIndicator(
+                  value: _dictionaryTotalBytes > 0
+                      ? (_dictionaryReceivedBytes / _dictionaryTotalBytes)
+                          .clamp(0.0, 1.0)
+                          .toDouble()
+                      : null,
+                  backgroundColor: AppColors.bgCardAlt,
+                  color: AppColors.gold,
+                  minHeight: 8,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '${_formatBytes(_dictionaryReceivedBytes)} / ${_formatBytes(_dictionaryTotalBytes)}',
+                  style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+                ),
+              ],
+              if (_dictionaryStatus.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(_dictionaryStatus,
+                    style: const TextStyle(color: AppColors.textMuted, fontSize: 12.5)),
+              ],
             ],
+          ),
           ),
         ),
       ),

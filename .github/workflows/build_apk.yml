@@ -24,6 +24,9 @@ jobs:
       - name: تثبيت الحزم
         run: flutter pub get
 
+      - name: اختبار بناء حزمة Wiktionary
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
+
       - name: اختبار قاموس اللهجات ومعالجة النص
         run: flutter test
 
