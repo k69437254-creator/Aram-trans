@@ -1,0 +1,3182 @@
+[
+  {
+    "match": "don't count your chickens before they hatch",
+    "expand": "don't assume success before it happens"
+  },
+  {
+    "match": "there's no use crying over spilled milk",
+    "expand": "it's pointless to worry about something already done"
+  },
+  {
+    "match": "give someone the benefit of the doubt",
+    "expand": "believe someone despite some doubt"
+  },
+  {
+    "match": "a leopard can't change its spots",
+    "expand": "people's basic nature doesn't change"
+  },
+  {
+    "match": "actions speak louder than words",
+    "expand": "what people do matters more than what they say"
+  },
+  {
+    "match": "between a rock and a hard place",
+    "expand": "facing two equally difficult choices"
+  },
+  {
+    "match": "bite off more than you can chew",
+    "expand": "take on more than you can handle"
+  },
+  {
+    "match": "don't judge a book by its cover",
+    "expand": "don't judge based on appearance alone"
+  },
+  {
+    "match": "every cloud has a silver lining",
+    "expand": "there is something positive in every bad situation"
+  },
+  {
+    "match": "put all your eggs in one basket",
+    "expand": "risk everything on a single option"
+  },
+  {
+    "match": "straight from the horse's mouth",
+    "expand": "directly from the original and reliable source"
+  },
+  {
+    "match": "kill two birds with one stone",
+    "expand": "accomplish two things with one action"
+  },
+  {
+    "match": "your guess is as good as mine",
+    "expand": "I don't know either"
+  },
+  {
+    "match": "a taste of your own medicine",
+    "expand": "the same unpleasant treatment you gave others"
+  },
+  {
+    "match": "take it with a grain of salt",
+    "expand": "do not fully believe it, be skeptical"
+  },
+  {
+    "match": "let the cat out of the bag",
+    "expand": "reveal a secret accidentally"
+  },
+  {
+    "match": "knee high to a grasshopper",
+    "expand": "very young or small"
+  },
+  {
+    "match": "understood the assignment",
+    "expand": "did exactly what was expected, very well"
+  },
+  {
+    "match": "the ball is in your court",
+    "expand": "it is now your decision to make"
+  },
+  {
+    "match": "a penny for your thoughts",
+    "expand": "asking what someone is thinking"
+  },
+  {
+    "match": "barking up the wrong tree",
+    "expand": "pursuing a mistaken course of action"
+  },
+  {
+    "match": "by the skin of your teeth",
+    "expand": "barely succeeding"
+  },
+  {
+    "match": "in the heat of the moment",
+    "expand": "while caught up in strong emotion"
+  },
+  {
+    "match": "back to the drawing board",
+    "expand": "starting over after a failed attempt"
+  },
+  {
+    "match": "curiosity killed the cat",
+    "expand": "being too curious can get you into trouble"
+  },
+  {
+    "match": "hit the nail on the head",
+    "expand": "describe exactly what is causing a situation"
+  },
+  {
+    "match": "the elephant in the room",
+    "expand": "an obvious problem no one wants to discuss"
+  },
+  {
+    "match": "leave no stone unturned",
+    "expand": "try every possible option"
+  },
+  {
+    "match": "make a long story short",
+    "expand": "to summarize briefly"
+  },
+  {
+    "match": "steal someone's thunder",
+    "expand": "take credit for someone else's achievement"
+  },
+  {
+    "match": "the best of both worlds",
+    "expand": "the advantages of two different situations"
+  },
+  {
+    "match": "a blessing in disguise",
+    "expand": "something that seems bad at first but turns out good"
+  },
+  {
+    "match": "better late than never",
+    "expand": "it is better to do something late than not at all"
+  },
+  {
+    "match": "let bygones be bygones",
+    "expand": "forgive and forget past problems"
+  },
+  {
+    "match": "off the top of my head",
+    "expand": "without careful thought or research"
+  },
+  {
+    "match": "pull yourself together",
+    "expand": "calm down and regain composure"
+  },
+  {
+    "match": "read between the lines",
+    "expand": "understand a hidden meaning"
+  },
+  {
+    "match": "through thick and thin",
+    "expand": "through good times and bad"
+  },
+  {
+    "match": "you can say that again",
+    "expand": "I strongly agree with what you said"
+  },
+  {
+    "match": "say it with your chest",
+    "expand": "say something confidently and without hesitation"
+  },
+  {
+    "match": "close as peas in a pod",
+    "expand": "very close, similar, or friendly"
+  },
+  {
+    "match": "til the cows come home",
+    "expand": "for a very long time"
+  },
+  {
+    "match": "hit the ground running",
+    "expand": "start a task with energy and effectiveness immediately"
+  },
+  {
+    "match": "main character energy",
+    "expand": "confident, self-assured behavior"
+  },
+  {
+    "match": "cost an arm and a leg",
+    "expand": "extremely expensive"
+  },
+  {
+    "match": "burn the midnight oil",
+    "expand": "work late into the night"
+  },
+  {
+    "match": "easier said than done",
+    "expand": "it sounds simple but is difficult in practice"
+  },
+  {
+    "match": "it takes two to tango",
+    "expand": "both people share responsibility in a situation"
+  },
+  {
+    "match": "jump on the bandwagon",
+    "expand": "join a popular trend"
+  },
+  {
+    "match": "once bitten twice shy",
+    "expand": "cautious after a bad past experience"
+  },
+  {
+    "match": "play devil's advocate",
+    "expand": "argue the other side to test an idea"
+  },
+  {
+    "match": "raining cats and dogs",
+    "expand": "raining very heavily"
+  },
+  {
+    "match": "think outside the box",
+    "expand": "think creatively, beyond usual limits"
+  },
+  {
+    "match": "wrap your head around",
+    "expand": "understand something difficult"
+  },
+  {
+    "match": "madder than a wet hen",
+    "expand": "extremely angry"
+  },
+  {
+    "match": "beat around the bush",
+    "expand": "avoid saying something directly"
+  },
+  {
+    "match": "a piece of your mind",
+    "expand": "a stern criticism given directly"
+  },
+  {
+    "match": "add insult to injury",
+    "expand": "make a bad situation even worse"
+  },
+  {
+    "match": "at the drop of a hat",
+    "expand": "immediately, without hesitation"
+  },
+  {
+    "match": "delulu is the solulu",
+    "expand": "believing something unrealistic helps you achieve it, said jokingly"
+  },
+  {
+    "match": "slower than molasses",
+    "expand": "extremely slow"
+  },
+  {
+    "match": "get the ball rolling",
+    "expand": "start a process"
+  },
+  {
+    "match": "beat the shit out of",
+    "expand": "physically beat someone severely"
+  },
+  {
+    "match": "once in a blue moon",
+    "expand": "very rarely"
+  },
+  {
+    "match": "a drop in the ocean",
+    "expand": "a very small amount compared to what is needed"
+  },
+  {
+    "match": "bend over backwards",
+    "expand": "make a great effort to help"
+  },
+  {
+    "match": "in the nick of time",
+    "expand": "just in time, at the last possible moment"
+  },
+  {
+    "match": "living my best life",
+    "expand": "enjoying life fully and happily"
+  },
+  {
+    "match": "y'all come back now",
+    "expand": "a friendly farewell inviting someone to return"
+  },
+  {
+    "match": "throw under the bus",
+    "expand": "blame or betray someone to protect oneself"
+  },
+  {
+    "match": "back to square one",
+    "expand": "starting over from the beginning"
+  },
+  {
+    "match": "not rocket science",
+    "expand": "not complicated"
+  },
+  {
+    "match": "speak of the devil",
+    "expand": "the person we were just talking about has appeared"
+  },
+  {
+    "match": "pull someone's leg",
+    "expand": "joke with or tease someone"
+  },
+  {
+    "match": "chronically online",
+    "expand": "someone who spends excessive time on the internet"
+  },
+  {
+    "match": "it's not that deep",
+    "expand": "it is not as serious or complicated as it seems"
+  },
+  {
+    "match": "plumb tuckered out",
+    "expand": "completely exhausted"
+  },
+  {
+    "match": "bring to the table",
+    "expand": "offer as a contribution"
+  },
+  {
+    "match": "above my pay grade",
+    "expand": "outside my level of responsibility or authority"
+  },
+  {
+    "match": "under the weather",
+    "expand": "feeling sick"
+  },
+  {
+    "match": "against the clock",
+    "expand": "with very little time to finish something"
+  },
+  {
+    "match": "beat a dead horse",
+    "expand": "waste effort on something already settled"
+  },
+  {
+    "match": "caught red handed",
+    "expand": "caught in the act of doing something wrong"
+  },
+  {
+    "match": "go the extra mile",
+    "expand": "make more effort than expected"
+  },
+  {
+    "match": "keep your chin up",
+    "expand": "stay positive despite difficulty"
+  },
+  {
+    "match": "to each their own",
+    "expand": "everyone has their own preferences"
+  },
+  {
+    "match": "terminally online",
+    "expand": "someone who spends excessive time on the internet"
+  },
+  {
+    "match": "that's so him/her",
+    "expand": "that behavior perfectly fits that person's character"
+  },
+  {
+    "match": "high key obsessed",
+    "expand": "openly and strongly fond of something"
+  },
+  {
+    "match": "low hanging fruit",
+    "expand": "easy tasks or opportunities to address first"
+  },
+  {
+    "match": "don't give a damn",
+    "expand": "do not care at all"
+  },
+  {
+    "match": "balls to the wall",
+    "expand": "with full effort and intensity"
+  },
+  {
+    "match": "south beach vibes",
+    "expand": "a glamorous, upscale coastal party atmosphere"
+  },
+  {
+    "match": "eyes on the prize",
+    "expand": "staying focused on the main goal"
+  },
+  {
+    "match": "sliding into dms",
+    "expand": "sending someone a private message, often flirtatiously"
+  },
+  {
+    "match": "cut to the chase",
+    "expand": "get to the point without wasting time"
+  },
+  {
+    "match": "devil's advocate",
+    "expand": "arguing the opposite side to provoke discussion"
+  },
+  {
+    "match": "hold your horses",
+    "expand": "wait, be patient"
+  },
+  {
+    "match": "out of the woods",
+    "expand": "past the dangerous or difficult part"
+  },
+  {
+    "match": "sit on the fence",
+    "expand": "avoid taking a side"
+  },
+  {
+    "match": "turn a blind eye",
+    "expand": "deliberately ignore something"
+  },
+  {
+    "match": "living rent free",
+    "expand": "constantly on someone's mind"
+  },
+  {
+    "match": "adulting is hard",
+    "expand": "being a responsible adult is difficult"
+  },
+  {
+    "match": "bless your heart",
+    "expand": "an expression of sympathy, sometimes subtly condescending"
+  },
+  {
+    "match": "on the same page",
+    "expand": "in agreement or mutual understanding"
+  },
+  {
+    "match": "not worth a damn",
+    "expand": "worthless, of no value"
+  },
+  {
+    "match": "get the hell out",
+    "expand": "leave immediately"
+  },
+  {
+    "match": "spill the beans",
+    "expand": "reveal the secret"
+  },
+  {
+    "match": "bite the bullet",
+    "expand": "endure a difficult situation with courage"
+  },
+  {
+    "match": "catch you later",
+    "expand": "see you later"
+  },
+  {
+    "match": "lowkey obsessed",
+    "expand": "quite genuinely fond of something"
+  },
+  {
+    "match": "go through with",
+    "expand": "complete despite difficulty"
+  },
+  {
+    "match": "look forward to",
+    "expand": "anticipate with pleasure"
+  },
+  {
+    "match": "burning bridges",
+    "expand": "destroying relationships permanently"
+  },
+  {
+    "match": "get out of hand",
+    "expand": "become uncontrollable"
+  },
+  {
+    "match": "out of the blue",
+    "expand": "unexpectedly"
+  },
+  {
+    "match": "under the table",
+    "expand": "secretly, often illegally"
+  },
+  {
+    "match": "built different",
+    "expand": "exceptionally capable or resilient"
+  },
+  {
+    "match": "gave me the ick",
+    "expand": "suddenly made me lose attraction or interest"
+  },
+  {
+    "match": "living for this",
+    "expand": "really enjoying or loving this"
+  },
+  {
+    "match": "crying laughing",
+    "expand": "laughing extremely hard"
+  },
+  {
+    "match": "that's the move",
+    "expand": "that is the correct or best course of action"
+  },
+  {
+    "match": "it's giving ick",
+    "expand": "it feels off-putting or unappealing"
+  },
+  {
+    "match": "move the needle",
+    "expand": "make a meaningful difference or progress"
+  },
+  {
+    "match": "take it offline",
+    "expand": "discuss it separately, not in the current meeting"
+  },
+  {
+    "match": "ballpark figure",
+    "expand": "an approximate number or estimate"
+  },
+  {
+    "match": "not give a shit",
+    "expand": "not care at all"
+  },
+  {
+    "match": "pain in the ass",
+    "expand": "an annoying person or situation"
+  },
+  {
+    "match": "scared shitless",
+    "expand": "extremely frightened"
+  },
+  {
+    "match": "rat someone out",
+    "expand": "inform on someone to the authorities"
+  },
+  {
+    "match": "under the radar",
+    "expand": "avoiding notice or detection"
+  },
+  {
+    "match": "throwing shade",
+    "expand": "subtly insulting someone"
+  },
+  {
+    "match": "hits different",
+    "expand": "feels unusually better or more impactful"
+  },
+  {
+    "match": "pulling my leg",
+    "expand": "joking with me"
+  },
+  {
+    "match": "cancel culture",
+    "expand": "the practice of withdrawing public support for someone"
+  },
+  {
+    "match": "come down with",
+    "expand": "become sick with"
+  },
+  {
+    "match": "follow through",
+    "expand": "complete an action as planned"
+  },
+  {
+    "match": "a dime a dozen",
+    "expand": "very common, not special"
+  },
+  {
+    "match": "hands are tied",
+    "expand": "unable to act freely due to restrictions"
+  },
+  {
+    "match": "keep an eye on",
+    "expand": "watch carefully"
+  },
+  {
+    "match": "make ends meet",
+    "expand": "have just enough money to live on"
+  },
+  {
+    "match": "piece by piece",
+    "expand": "gradually, one part at a time"
+  },
+  {
+    "match": "play it by ear",
+    "expand": "decide how to act as things happen, without a plan"
+  },
+  {
+    "match": "see eye to eye",
+    "expand": "agree completely"
+  },
+  {
+    "match": "spill the milk",
+    "expand": "make a mistake that cannot be undone, cry over spilled milk"
+  },
+  {
+    "match": "the last straw",
+    "expand": "the final problem that makes a situation unbearable"
+  },
+  {
+    "match": "main character",
+    "expand": "the most important or central person in a situation"
+  },
+  {
+    "match": "glow up moment",
+    "expand": "a moment of significant positive transformation"
+  },
+  {
+    "match": "full as a tick",
+    "expand": "very full after eating"
+  },
+  {
+    "match": "spittin' image",
+    "expand": "an exact likeness of someone"
+  },
+  {
+    "match": "close the loop",
+    "expand": "finish communicating about a matter fully"
+  },
+  {
+    "match": "boil the ocean",
+    "expand": "attempt an unnecessarily large or complex task"
+  },
+  {
+    "match": "wear many hats",
+    "expand": "perform many different roles or responsibilities"
+  },
+  {
+    "match": "shoot the shit",
+    "expand": "have a casual, relaxed conversation"
+  },
+  {
+    "match": "bored shitless",
+    "expand": "extremely bored"
+  },
+  {
+    "match": "son of a bitch",
+    "expand": "an expression of anger or frustration about someone"
+  },
+  {
+    "match": "se fue de boca",
+    "expand": "went too far, said something out of line"
+  },
+  {
+    "match": "going straight",
+    "expand": "giving up a criminal lifestyle for a legitimate one"
+  },
+  {
+    "match": "spill the tea",
+    "expand": "tell me the gossip"
+  },
+  {
+    "match": "piece of cake",
+    "expand": "very easy"
+  },
+  {
+    "match": "miss the boat",
+    "expand": "miss an opportunity"
+  },
+  {
+    "match": "hang in there",
+    "expand": "stay strong, don't give up"
+  },
+  {
+    "match": "doomscrolling",
+    "expand": "endlessly scrolling through negative news online"
+  },
+  {
+    "match": "spoiler alert",
+    "expand": "a warning that upcoming details will reveal plot points"
+  },
+  {
+    "match": "break through",
+    "expand": "achieve success after difficulty"
+  },
+  {
+    "match": "bring forward",
+    "expand": "move to an earlier time"
+  },
+  {
+    "match": "get away with",
+    "expand": "avoid punishment for something wrong"
+  },
+  {
+    "match": "go along with",
+    "expand": "agree to support"
+  },
+  {
+    "match": "call it a day",
+    "expand": "stop working for the day"
+  },
+  {
+    "match": "down to earth",
+    "expand": "practical and sensible, not pretentious"
+  },
+  {
+    "match": "get cold feet",
+    "expand": "become nervous and hesitant before doing something"
+  },
+  {
+    "match": "neck and neck",
+    "expand": "very close in a competition"
+  },
+  {
+    "match": "rule of thumb",
+    "expand": "a general principle based on practice"
+  },
+  {
+    "match": "up in the air",
+    "expand": "undecided, uncertain"
+  },
+  {
+    "match": "when pigs fly",
+    "expand": "something that will never happen"
+  },
+  {
+    "match": "negative aura",
+    "expand": "a bad impression caused by an awkward or embarrassing action"
+  },
+  {
+    "match": "hits the spot",
+    "expand": "satisfies exactly what was needed, especially food or drink"
+  },
+  {
+    "match": "situationship",
+    "expand": "an undefined romantic relationship without commitment"
+  },
+  {
+    "match": "talking stage",
+    "expand": "the early phase of getting to know someone romantically"
+  },
+  {
+    "match": "i'm screaming",
+    "expand": "an expression of extreme amusement or shock"
+  },
+  {
+    "match": "not gonna lie",
+    "expand": "honestly, to be truthful"
+  },
+  {
+    "match": "might as well",
+    "expand": "there is no reason not to"
+  },
+  {
+    "match": "best practice",
+    "expand": "a well tested, recommended method"
+  },
+  {
+    "match": "read the room",
+    "expand": "sense the mood or attitude of a group"
+  },
+  {
+    "match": "damn straight",
+    "expand": "absolutely right, strongly agree"
+  },
+  {
+    "match": "what the hell",
+    "expand": "an expression of surprise or frustration"
+  },
+  {
+    "match": "piece of shit",
+    "expand": "something or someone considered worthless"
+  },
+  {
+    "match": "left on read",
+    "expand": "message was seen but not replied to"
+  },
+  {
+    "match": "freaking out",
+    "expand": "panicking"
+  },
+  {
+    "match": "hit the sack",
+    "expand": "go to sleep"
+  },
+  {
+    "match": "on the fence",
+    "expand": "undecided"
+  },
+  {
+    "match": "come through",
+    "expand": "to show up or deliver as expected"
+  },
+  {
+    "match": "game changer",
+    "expand": "something that significantly alters a situation"
+  },
+  {
+    "match": "deal breaker",
+    "expand": "something that would end an agreement or relationship"
+  },
+  {
+    "match": "comfort zone",
+    "expand": "a situation where one feels safe and at ease"
+  },
+  {
+    "match": "boil down to",
+    "expand": "be essentially, come down to"
+  },
+  {
+    "match": "come forward",
+    "expand": "offer information voluntarily"
+  },
+  {
+    "match": "do away with",
+    "expand": "eliminate"
+  },
+  {
+    "match": "fall through",
+    "expand": "fail to happen as planned"
+  },
+  {
+    "match": "get together",
+    "expand": "meet socially"
+  },
+  {
+    "match": "keep up with",
+    "expand": "stay informed about, or match the pace of"
+  },
+  {
+    "match": "look back on",
+    "expand": "reflect on the past"
+  },
+  {
+    "match": "look down on",
+    "expand": "consider inferior"
+  },
+  {
+    "match": "pull through",
+    "expand": "survive a difficulty"
+  },
+  {
+    "match": "push through",
+    "expand": "proceed despite obstacles"
+  },
+  {
+    "match": "stand up for",
+    "expand": "defend or support"
+  },
+  {
+    "match": "stick around",
+    "expand": "remain in a place"
+  },
+  {
+    "match": "stick up for",
+    "expand": "defend"
+  },
+  {
+    "match": "take care of",
+    "expand": "manage or look after"
+  },
+  {
+    "match": "in hot water",
+    "expand": "in trouble"
+  },
+  {
+    "match": "jump the gun",
+    "expand": "act too soon, before the right time"
+  },
+  {
+    "match": "caught in 4k",
+    "expand": "caught doing something clearly and undeniably"
+  },
+  {
+    "match": "the audacity",
+    "expand": "surprising boldness or nerve"
+  },
+  {
+    "match": "npc behavior",
+    "expand": "unoriginal, robotic behavior"
+  },
+  {
+    "match": "no cap fr fr",
+    "expand": "honestly, I am completely serious"
+  },
+  {
+    "match": "i can't even",
+    "expand": "an expression of being overwhelmed, often humorously"
+  },
+  {
+    "match": "work husband",
+    "expand": "a close male coworker with a joking, platonic bond"
+  },
+  {
+    "match": "low key fire",
+    "expand": "secretly quite excellent"
+  },
+  {
+    "match": "ain't got no",
+    "expand": "do not have any"
+  },
+  {
+    "match": "whole nother",
+    "expand": "an entirely different"
+  },
+  {
+    "match": "move forward",
+    "expand": "proceed with a plan"
+  },
+  {
+    "match": "in the weeds",
+    "expand": "overwhelmed with too much detail or work"
+  },
+  {
+    "match": "touch and go",
+    "expand": "an uncertain or precarious situation"
+  },
+  {
+    "match": "rubber stamp",
+    "expand": "approve something without proper review"
+  },
+  {
+    "match": "asshole move",
+    "expand": "a selfish or inconsiderate action"
+  },
+  {
+    "match": "hell bent on",
+    "expand": "extremely determined to do something"
+  },
+  {
+    "match": "muy caliente",
+    "expand": "very hot, intense"
+  },
+  {
+    "match": "burner phone",
+    "expand": "a cheap, disposable phone used to avoid being traced"
+  },
+  {
+    "match": "double cross",
+    "expand": "to betray an ally or partner"
+  },
+  {
+    "match": "touch grass",
+    "expand": "go outside and get some real-life perspective"
+  },
+  {
+    "match": "it's giving",
+    "expand": "it gives off the impression of"
+  },
+  {
+    "match": "that's an l",
+    "expand": "that's a loss"
+  },
+  {
+    "match": "that's sick",
+    "expand": "that's awesome"
+  },
+  {
+    "match": "for the win",
+    "expand": "that's an excellent choice"
+  },
+  {
+    "match": "it's a vibe",
+    "expand": "it has a great atmosphere"
+  },
+  {
+    "match": "break a leg",
+    "expand": "good luck"
+  },
+  {
+    "match": "cut corners",
+    "expand": "do something in the easiest or cheapest way, sacrificing quality"
+  },
+  {
+    "match": "high effort",
+    "expand": "done with a lot of care and energy"
+  },
+  {
+    "match": "humble brag",
+    "expand": "a statement that boasts while pretending to be modest"
+  },
+  {
+    "match": "binge watch",
+    "expand": "to watch many episodes in a row"
+  },
+  {
+    "match": "bucket list",
+    "expand": "a list of things one wants to do before dying"
+  },
+  {
+    "match": "bounce back",
+    "expand": "recover quickly"
+  },
+  {
+    "match": "bring about",
+    "expand": "cause to happen"
+  },
+  {
+    "match": "brush up on",
+    "expand": "improve a skill with practice"
+  },
+  {
+    "match": "check up on",
+    "expand": "inspect or verify the condition of"
+  },
+  {
+    "match": "come across",
+    "expand": "encounter by chance, or give an impression"
+  },
+  {
+    "match": "cut back on",
+    "expand": "reduce"
+  },
+  {
+    "match": "cut down on",
+    "expand": "reduce"
+  },
+  {
+    "match": "fall behind",
+    "expand": "fail to keep pace"
+  },
+  {
+    "match": "get back at",
+    "expand": "take revenge on"
+  },
+  {
+    "match": "get back to",
+    "expand": "respond to later"
+  },
+  {
+    "match": "get down to",
+    "expand": "begin to focus seriously on"
+  },
+  {
+    "match": "get through",
+    "expand": "survive a difficult experience, or communicate"
+  },
+  {
+    "match": "hang around",
+    "expand": "spend time somewhere casually"
+  },
+  {
+    "match": "make up for",
+    "expand": "compensate for"
+  },
+  {
+    "match": "mess around",
+    "expand": "waste time, or behave carelessly"
+  },
+  {
+    "match": "narrow down",
+    "expand": "reduce options"
+  },
+  {
+    "match": "put through",
+    "expand": "connect a phone call, or make someone undergo"
+  },
+  {
+    "match": "put up with",
+    "expand": "tolerate"
+  },
+  {
+    "match": "see through",
+    "expand": "not be deceived by, or complete to the end"
+  },
+  {
+    "match": "settle down",
+    "expand": "become calm, or establish a stable life"
+  },
+  {
+    "match": "sit through",
+    "expand": "endure until the end"
+  },
+  {
+    "match": "talk out of",
+    "expand": "dissuade"
+  },
+  {
+    "match": "far fetched",
+    "expand": "unlikely, hard to believe"
+  },
+  {
+    "match": "on the ball",
+    "expand": "alert and competent"
+  },
+  {
+    "match": "on thin ice",
+    "expand": "in a risky situation"
+  },
+  {
+    "match": "thirst trap",
+    "expand": "a photo posted to attract romantic attention"
+  },
+  {
+    "match": "he's cooked",
+    "expand": "he is in serious trouble, or he is performing extremely well"
+  },
+  {
+    "match": "skill issue",
+    "expand": "a dismissive response implying someone's failure is due to lack of skill"
+  },
+  {
+    "match": "stay cappin",
+    "expand": "continuing to lie"
+  },
+  {
+    "match": "run it back",
+    "expand": "do it again, repeat"
+  },
+  {
+    "match": "soft launch",
+    "expand": "to subtly hint at a new relationship on social media"
+  },
+  {
+    "match": "hard launch",
+    "expand": "to publicly and clearly announce a new relationship"
+  },
+  {
+    "match": "core memory",
+    "expand": "a deeply meaningful memory that shapes someone"
+  },
+  {
+    "match": "manifesting",
+    "expand": "believing something into reality through positive thinking"
+  },
+  {
+    "match": "might could",
+    "expand": "might be able to"
+  },
+  {
+    "match": "over yonder",
+    "expand": "over there, in that direction"
+  },
+  {
+    "match": "down yonder",
+    "expand": "down there, in that direction"
+  },
+  {
+    "match": "cattywampus",
+    "expand": "crooked, out of alignment"
+  },
+  {
+    "match": "circle back",
+    "expand": "revisit a topic later"
+  },
+  {
+    "match": "action item",
+    "expand": "a specific task to be completed"
+  },
+  {
+    "match": "on my radar",
+    "expand": "something I am aware of and tracking"
+  },
+  {
+    "match": "big picture",
+    "expand": "the overall situation rather than small details"
+  },
+  {
+    "match": "ay dios mío",
+    "expand": "oh my goodness"
+  },
+  {
+    "match": "ayy bendito",
+    "expand": "an expression of sympathy, oh poor thing"
+  },
+  {
+    "match": "getaway car",
+    "expand": "a vehicle used to escape after a crime"
+  },
+  {
+    "match": "clean money",
+    "expand": "money with no illegal origin"
+  },
+  {
+    "match": "dirty money",
+    "expand": "money obtained illegally"
+  },
+  {
+    "match": "blood money",
+    "expand": "money obtained through violence or harm to others"
+  },
+  {
+    "match": "that's a w",
+    "expand": "that's a win"
+  },
+  {
+    "match": "vibe check",
+    "expand": "an assessment of someone's mood or energy"
+  },
+  {
+    "match": "pissed off",
+    "expand": "very angry"
+  },
+  {
+    "match": "screwed up",
+    "expand": "made a serious mistake"
+  },
+  {
+    "match": "no worries",
+    "expand": "it's fine, don't worry about it"
+  },
+  {
+    "match": "goat level",
+    "expand": "the greatest level possible"
+  },
+  {
+    "match": "plot twist",
+    "expand": "an unexpected turn of events"
+  },
+  {
+    "match": "low effort",
+    "expand": "done with little care or energy"
+  },
+  {
+    "match": "green flag",
+    "expand": "a positive sign that something is good"
+  },
+  {
+    "match": "break away",
+    "expand": "escape or separate from"
+  },
+  {
+    "match": "break into",
+    "expand": "enter a place illegally, or suddenly start doing something"
+  },
+  {
+    "match": "close down",
+    "expand": "stop operating permanently"
+  },
+  {
+    "match": "come along",
+    "expand": "make progress, or accompany"
+  },
+  {
+    "match": "come apart",
+    "expand": "break into pieces"
+  },
+  {
+    "match": "face up to",
+    "expand": "accept and deal with a difficult truth"
+  },
+  {
+    "match": "fall apart",
+    "expand": "break down, or become emotionally overwhelmed"
+  },
+  {
+    "match": "figure out",
+    "expand": "understand or solve"
+  },
+  {
+    "match": "get across",
+    "expand": "communicate successfully"
+  },
+  {
+    "match": "get around",
+    "expand": "travel, or avoid a rule cleverly"
+  },
+  {
+    "match": "get out of",
+    "expand": "avoid doing something"
+  },
+  {
+    "match": "grow apart",
+    "expand": "gradually become less close"
+  },
+  {
+    "match": "live up to",
+    "expand": "meet an expectation"
+  },
+  {
+    "match": "look up to",
+    "expand": "admire"
+  },
+  {
+    "match": "pick up on",
+    "expand": "notice"
+  },
+  {
+    "match": "put across",
+    "expand": "communicate clearly"
+  },
+  {
+    "match": "run out of",
+    "expand": "have no more of something"
+  },
+  {
+    "match": "scale back",
+    "expand": "reduce in size or extent"
+  },
+  {
+    "match": "switch off",
+    "expand": "turn off, or stop paying attention"
+  },
+  {
+    "match": "take after",
+    "expand": "resemble a relative"
+  },
+  {
+    "match": "take apart",
+    "expand": "disassemble"
+  },
+  {
+    "match": "think over",
+    "expand": "consider carefully"
+  },
+  {
+    "match": "throw away",
+    "expand": "discard"
+  },
+  {
+    "match": "touch base",
+    "expand": "make brief contact to update each other"
+  },
+  {
+    "match": "last straw",
+    "expand": "the final problem that makes a situation unbearable"
+  },
+  {
+    "match": "time flies",
+    "expand": "time passes very quickly"
+  },
+  {
+    "match": "i'm cooked",
+    "expand": "I am in serious trouble"
+  },
+  {
+    "match": "bro really",
+    "expand": "an expression of disbelief at someone's action"
+  },
+  {
+    "match": "beige flag",
+    "expand": "a quirky but neutral personality trait in a partner"
+  },
+  {
+    "match": "sending me",
+    "expand": "making me laugh uncontrollably"
+  },
+  {
+    "match": "y'all'd've",
+    "expand": "you all would have"
+  },
+  {
+    "match": "down south",
+    "expand": "in the southern United States"
+  },
+  {
+    "match": "gussied up",
+    "expand": "dressed up nicely"
+  },
+  {
+    "match": "drill down",
+    "expand": "examine in more detail"
+  },
+  {
+    "match": "pain point",
+    "expand": "a specific recurring problem"
+  },
+  {
+    "match": "table this",
+    "expand": "postpone discussion of this topic"
+  },
+  {
+    "match": "half assed",
+    "expand": "done with little effort or care"
+  },
+  {
+    "match": "go to hell",
+    "expand": "a hostile dismissal of someone"
+  },
+  {
+    "match": "raise hell",
+    "expand": "cause a loud disturbance or strong protest"
+  },
+  {
+    "match": "tough shit",
+    "expand": "a dismissive response showing no sympathy"
+  },
+  {
+    "match": "no manches",
+    "expand": "no way, you're kidding (used more broadly in Spanglish)"
+  },
+  {
+    "match": "on the lam",
+    "expand": "fleeing from the law"
+  },
+  {
+    "match": "inside job",
+    "expand": "a crime committed with help from someone within the target organization"
+  },
+  {
+    "match": "safe house",
+    "expand": "a hidden location used for protection"
+  },
+  {
+    "match": "rent free",
+    "expand": "constantly on someone's mind"
+  },
+  {
+    "match": "hard pass",
+    "expand": "a firm no, not interested at all"
+  },
+  {
+    "match": "big yikes",
+    "expand": "that's embarrassing"
+  },
+  {
+    "match": "triggered",
+    "expand": "provoked into a strong emotional reaction"
+  },
+  {
+    "match": "kicks ass",
+    "expand": "performs excellently"
+  },
+  {
+    "match": "hell yeah",
+    "expand": "yes, absolutely"
+  },
+  {
+    "match": "no biggie",
+    "expand": "it's not a big deal"
+  },
+  {
+    "match": "big facts",
+    "expand": "that's absolutely true"
+  },
+  {
+    "match": "cold take",
+    "expand": "an obvious, unoriginal opinion"
+  },
+  {
+    "match": "real talk",
+    "expand": "speaking honestly and seriously"
+  },
+  {
+    "match": "ok boomer",
+    "expand": "a dismissive response to an outdated opinion"
+  },
+  {
+    "match": "cancelled",
+    "expand": "publicly shunned due to controversial actions or statements"
+  },
+  {
+    "match": "photobomb",
+    "expand": "to intrude into a photo unexpectedly"
+  },
+  {
+    "match": "throwback",
+    "expand": "a nostalgic reference to the past"
+  },
+  {
+    "match": "flashback",
+    "expand": "a sudden vivid memory of the past"
+  },
+  {
+    "match": "back down",
+    "expand": "withdraw from a position or argument"
+  },
+  {
+    "match": "blow over",
+    "expand": "pass without lasting consequence"
+  },
+  {
+    "match": "break off",
+    "expand": "stop or end abruptly"
+  },
+  {
+    "match": "calm down",
+    "expand": "become less upset or angry"
+  },
+  {
+    "match": "carry out",
+    "expand": "perform or complete a task"
+  },
+  {
+    "match": "cool down",
+    "expand": "become calmer or less hot"
+  },
+  {
+    "match": "dive into",
+    "expand": "become fully engaged in"
+  },
+  {
+    "match": "follow up",
+    "expand": "continue or check on something later"
+  },
+  {
+    "match": "get ahead",
+    "expand": "make progress, succeed"
+  },
+  {
+    "match": "get along",
+    "expand": "have a good relationship"
+  },
+  {
+    "match": "hand down",
+    "expand": "pass to the next generation"
+  },
+  {
+    "match": "hand over",
+    "expand": "give control or possession of"
+  },
+  {
+    "match": "hold back",
+    "expand": "restrain, or hesitate"
+  },
+  {
+    "match": "knock out",
+    "expand": "render unconscious, or eliminate from competition"
+  },
+  {
+    "match": "leave out",
+    "expand": "exclude or omit"
+  },
+  {
+    "match": "look into",
+    "expand": "investigate"
+  },
+  {
+    "match": "own up to",
+    "expand": "admit responsibility for"
+  },
+  {
+    "match": "pass away",
+    "expand": "die"
+  },
+  {
+    "match": "phase out",
+    "expand": "gradually eliminate"
+  },
+  {
+    "match": "point out",
+    "expand": "indicate or mention"
+  },
+  {
+    "match": "reach out",
+    "expand": "contact someone"
+  },
+  {
+    "match": "result in",
+    "expand": "cause as an outcome"
+  },
+  {
+    "match": "rush into",
+    "expand": "do hastily without thinking"
+  },
+  {
+    "match": "set about",
+    "expand": "begin a task"
+  },
+  {
+    "match": "stand for",
+    "expand": "represent, or tolerate"
+  },
+  {
+    "match": "stand out",
+    "expand": "be noticeably different or better"
+  },
+  {
+    "match": "start off",
+    "expand": "begin"
+  },
+  {
+    "match": "stay away",
+    "expand": "avoid"
+  },
+  {
+    "match": "strike up",
+    "expand": "begin a conversation or relationship"
+  },
+  {
+    "match": "take back",
+    "expand": "retract a statement, or reclaim"
+  },
+  {
+    "match": "take over",
+    "expand": "assume control of"
+  },
+  {
+    "match": "talk into",
+    "expand": "persuade"
+  },
+  {
+    "match": "turn down",
+    "expand": "reject, or lower in volume"
+  },
+  {
+    "match": "write off",
+    "expand": "dismiss as unimportant, or cancel a debt"
+  },
+  {
+    "match": "peep this",
+    "expand": "look at this, pay attention"
+  },
+  {
+    "match": "fanum tax",
+    "expand": "jokingly taking a portion of someone's food or belongings"
+  },
+  {
+    "match": "brain rot",
+    "expand": "a decline in mental sharpness from consuming too much low quality content"
+  },
+  {
+    "match": "girl math",
+    "expand": "a humorous, illogical way of justifying spending money"
+  },
+  {
+    "match": "work wife",
+    "expand": "a close female coworker with a joking, platonic bond"
+  },
+  {
+    "match": "aesthetic",
+    "expand": "a particular visual or stylistic theme"
+  },
+  {
+    "match": "fixin' to",
+    "expand": "about to, getting ready to"
+  },
+  {
+    "match": "all y'all",
+    "expand": "all of you"
+  },
+  {
+    "match": "fixing to",
+    "expand": "about to, getting ready to"
+  },
+  {
+    "match": "skedaddle",
+    "expand": "leave quickly"
+  },
+  {
+    "match": "dagnabbit",
+    "expand": "a mild exclamation of frustration"
+  },
+  {
+    "match": "hankering",
+    "expand": "a strong craving or desire"
+  },
+  {
+    "match": "pert near",
+    "expand": "nearly, almost"
+  },
+  {
+    "match": "deep dive",
+    "expand": "a thorough, detailed examination"
+  },
+  {
+    "match": "bandwidth",
+    "expand": "available time or capacity to handle work"
+  },
+  {
+    "match": "value add",
+    "expand": "an additional benefit provided"
+  },
+  {
+    "match": "quick win",
+    "expand": "an easily achievable success"
+  },
+  {
+    "match": "game plan",
+    "expand": "a strategy for achieving a goal"
+  },
+  {
+    "match": "push back",
+    "expand": "resist or object to a proposal"
+  },
+  {
+    "match": "kick butt",
+    "expand": "perform excellently, or punish someone"
+  },
+  {
+    "match": "hell of a",
+    "expand": "an impressive or remarkable example of"
+  },
+  {
+    "match": "like hell",
+    "expand": "absolutely not, strongly denying something"
+  },
+  {
+    "match": "caballero",
+    "expand": "come on man, used as an exclamation"
+  },
+  {
+    "match": "qué calor",
+    "expand": "it's so hot (referring to the weather)"
+  },
+  {
+    "match": "por favor",
+    "expand": "please"
+  },
+  {
+    "match": "shakedown",
+    "expand": "extorting money through threats or pressure"
+  },
+  {
+    "match": "underboss",
+    "expand": "the second in command of a criminal organization"
+  },
+  {
+    "match": "the goat",
+    "expand": "the greatest of all time"
+  },
+  {
+    "match": "ate that",
+    "expand": "did an excellent job"
+  },
+  {
+    "match": "ghosting",
+    "expand": "suddenly stopping all contact without explanation"
+  },
+  {
+    "match": "snatched",
+    "expand": "looking extremely good"
+  },
+  {
+    "match": "big mood",
+    "expand": "something very relatable"
+  },
+  {
+    "match": "clapback",
+    "expand": "a sharp witty response to an insult"
+  },
+  {
+    "match": "receipts",
+    "expand": "proof or evidence"
+  },
+  {
+    "match": "say less",
+    "expand": "I understand, no need to explain further"
+  },
+  {
+    "match": "kick ass",
+    "expand": "perform excellently"
+  },
+  {
+    "match": "chilling",
+    "expand": "relaxing"
+  },
+  {
+    "match": "on point",
+    "expand": "exactly right, excellent"
+  },
+  {
+    "match": "all ears",
+    "expand": "fully listening and attentive"
+  },
+  {
+    "match": "i'm dead",
+    "expand": "that's extremely funny"
+  },
+  {
+    "match": "hot take",
+    "expand": "a deliberately provocative or controversial opinion"
+  },
+  {
+    "match": "subtweet",
+    "expand": "an indirect social media post referring to someone without naming them"
+  },
+  {
+    "match": "adulting",
+    "expand": "doing responsible adult tasks"
+  },
+  {
+    "match": "red flag",
+    "expand": "a warning sign of a problem"
+  },
+  {
+    "match": "back off",
+    "expand": "stop interfering or pressuring"
+  },
+  {
+    "match": "bail out",
+    "expand": "rescue from a difficult situation"
+  },
+  {
+    "match": "break in",
+    "expand": "enter forcibly, or interrupt"
+  },
+  {
+    "match": "build up",
+    "expand": "increase gradually"
+  },
+  {
+    "match": "burn out",
+    "expand": "become exhausted from overwork"
+  },
+  {
+    "match": "call for",
+    "expand": "require, or publicly request"
+  },
+  {
+    "match": "call off",
+    "expand": "cancel"
+  },
+  {
+    "match": "care for",
+    "expand": "like, or take care of"
+  },
+  {
+    "match": "carry on",
+    "expand": "continue"
+  },
+  {
+    "match": "catch on",
+    "expand": "become popular, or understand"
+  },
+  {
+    "match": "catch up",
+    "expand": "reach the same level or point as others"
+  },
+  {
+    "match": "check in",
+    "expand": "register arrival"
+  },
+  {
+    "match": "cheer up",
+    "expand": "become happier"
+  },
+  {
+    "match": "clear up",
+    "expand": "resolve confusion, or become sunny"
+  },
+  {
+    "match": "cool off",
+    "expand": "become calmer or less hot"
+  },
+  {
+    "match": "count on",
+    "expand": "rely on"
+  },
+  {
+    "match": "die down",
+    "expand": "become less intense"
+  },
+  {
+    "match": "dress up",
+    "expand": "wear formal or special clothing"
+  },
+  {
+    "match": "drop off",
+    "expand": "deliver, or fall asleep, or decrease"
+  },
+  {
+    "match": "drop out",
+    "expand": "quit school or a program"
+  },
+  {
+    "match": "fall for",
+    "expand": "be deceived by, or fall in love with"
+  },
+  {
+    "match": "fall out",
+    "expand": "have a disagreement and stop being friends"
+  },
+  {
+    "match": "fill out",
+    "expand": "complete a form"
+  },
+  {
+    "match": "find out",
+    "expand": "discover"
+  },
+  {
+    "match": "focus on",
+    "expand": "concentrate attention on"
+  },
+  {
+    "match": "get away",
+    "expand": "escape, or go on a trip"
+  },
+  {
+    "match": "get over",
+    "expand": "recover from"
+  },
+  {
+    "match": "go after",
+    "expand": "pursue"
+  },
+  {
+    "match": "go under",
+    "expand": "fail financially"
+  },
+  {
+    "match": "hang out",
+    "expand": "spend time socially"
+  },
+  {
+    "match": "head for",
+    "expand": "move toward"
+  },
+  {
+    "match": "hold off",
+    "expand": "delay"
+  },
+  {
+    "match": "hold out",
+    "expand": "resist, or last until"
+  },
+  {
+    "match": "kick out",
+    "expand": "force to leave"
+  },
+  {
+    "match": "let down",
+    "expand": "disappoint"
+  },
+  {
+    "match": "light up",
+    "expand": "suddenly become bright or happy"
+  },
+  {
+    "match": "make for",
+    "expand": "move toward, or result in"
+  },
+  {
+    "match": "make out",
+    "expand": "kiss passionately, or manage, or discern"
+  },
+  {
+    "match": "pass out",
+    "expand": "lose consciousness"
+  },
+  {
+    "match": "pull off",
+    "expand": "succeed at something difficult"
+  },
+  {
+    "match": "put down",
+    "expand": "criticize, or write, or euthanize an animal"
+  },
+  {
+    "match": "run into",
+    "expand": "meet unexpectedly, or encounter a problem"
+  },
+  {
+    "match": "show off",
+    "expand": "display proudly to impress others"
+  },
+  {
+    "match": "sort out",
+    "expand": "resolve or organize"
+  },
+  {
+    "match": "speak up",
+    "expand": "talk more loudly, or express an opinion"
+  },
+  {
+    "match": "stand by",
+    "expand": "wait ready, or support someone"
+  },
+  {
+    "match": "stick to",
+    "expand": "continue following, or remain loyal to"
+  },
+  {
+    "match": "take off",
+    "expand": "remove, or depart, or become successful"
+  },
+  {
+    "match": "tire out",
+    "expand": "exhaust"
+  },
+  {
+    "match": "trade in",
+    "expand": "exchange an old item for credit toward a new one"
+  },
+  {
+    "match": "walk out",
+    "expand": "leave abruptly in protest"
+  },
+  {
+    "match": "wear off",
+    "expand": "gradually diminish"
+  },
+  {
+    "match": "wear out",
+    "expand": "become exhausted, or become used up"
+  },
+  {
+    "match": "work out",
+    "expand": "exercise, or resolve successfully"
+  },
+  {
+    "match": "zone out",
+    "expand": "stop paying attention, daydream"
+  },
+  {
+    "match": "all that",
+    "expand": "impressive, excellent"
+  },
+  {
+    "match": "for real",
+    "expand": "seriously, truly"
+  },
+  {
+    "match": "on fleek",
+    "expand": "looking perfect, well done"
+  },
+  {
+    "match": "finessed",
+    "expand": "cleverly obtained or manipulated a situation to one's advantage"
+  },
+  {
+    "match": "tweaking",
+    "expand": "behaving strangely or irrationally"
+  },
+  {
+    "match": "boy math",
+    "expand": "a humorous, illogical way men justify certain decisions"
+  },
+  {
+    "match": "obsessed",
+    "expand": "extremely fond of something"
+  },
+  {
+    "match": "unhinged",
+    "expand": "wild, irrational, or out of control, often humorously"
+  },
+  {
+    "match": "i'm weak",
+    "expand": "an expression of extreme amusement"
+  },
+  {
+    "match": "manifest",
+    "expand": "to believe something into reality through positive thinking"
+  },
+  {
+    "match": "up north",
+    "expand": "in the northern United States"
+  },
+  {
+    "match": "i swanee",
+    "expand": "an exclamation of surprise, a mild oath"
+  },
+  {
+    "match": "on board",
+    "expand": "in agreement and participating"
+  },
+  {
+    "match": "bullshit",
+    "expand": "nonsense, something untrue"
+  },
+  {
+    "match": "hot mess",
+    "expand": "someone or something in a chaotic, disorganized state"
+  },
+  {
+    "match": "shitshow",
+    "expand": "a chaotic, poorly managed situation"
+  },
+  {
+    "match": "smartass",
+    "expand": "someone who makes sarcastic or arrogant remarks"
+  },
+  {
+    "match": "qué bolá",
+    "expand": "what's up, how's it going (Cuban slang)"
+  },
+  {
+    "match": "cafecito",
+    "expand": "a small, strong Cuban coffee"
+  },
+  {
+    "match": "pa'lante",
+    "expand": "moving forward, keep going"
+  },
+  {
+    "match": "the boss",
+    "expand": "the leader of a criminal organization"
+  },
+  {
+    "match": "the heat",
+    "expand": "police attention or pressure"
+  },
+  {
+    "match": "turf war",
+    "expand": "a violent conflict between rival groups over territory"
+  },
+  {
+    "match": "deadass",
+    "expand": "seriously"
+  },
+  {
+    "match": "highkey",
+    "expand": "very openly, a lot"
+  },
+  {
+    "match": "ghosted",
+    "expand": "suddenly stopped responding without explanation"
+  },
+  {
+    "match": "thirsty",
+    "expand": "overly eager for attention"
+  },
+  {
+    "match": "the tea",
+    "expand": "the gossip, the real story"
+  },
+  {
+    "match": "glow up",
+    "expand": "a dramatic positive transformation"
+  },
+  {
+    "match": "flexing",
+    "expand": "showing off"
+  },
+  {
+    "match": "pressed",
+    "expand": "upset or bothered"
+  },
+  {
+    "match": "hell no",
+    "expand": "no, absolutely not"
+  },
+  {
+    "match": "chillin",
+    "expand": "relaxing"
+  },
+  {
+    "match": "bout to",
+    "expand": "about to"
+  },
+  {
+    "match": "periodt",
+    "expand": "that's final, no argument"
+  },
+  {
+    "match": "no shot",
+    "expand": "that's unbelievable, no way"
+  },
+  {
+    "match": "catfish",
+    "expand": "someone who creates a fake online identity"
+  },
+  {
+    "match": "bank on",
+    "expand": "rely on, count on"
+  },
+  {
+    "match": "blow up",
+    "expand": "suddenly become very angry, or become very popular"
+  },
+  {
+    "match": "call on",
+    "expand": "ask someone to do something, or visit"
+  },
+  {
+    "match": "chip in",
+    "expand": "contribute money or help"
+  },
+  {
+    "match": "cut off",
+    "expand": "stop abruptly, or disconnect"
+  },
+  {
+    "match": "cut out",
+    "expand": "remove, or stop doing"
+  },
+  {
+    "match": "die out",
+    "expand": "stop existing gradually"
+  },
+  {
+    "match": "do over",
+    "expand": "redo"
+  },
+  {
+    "match": "draw up",
+    "expand": "prepare a document or plan"
+  },
+  {
+    "match": "drop by",
+    "expand": "visit briefly and informally"
+  },
+  {
+    "match": "drop in",
+    "expand": "visit unexpectedly"
+  },
+  {
+    "match": "eat out",
+    "expand": "have a meal at a restaurant"
+  },
+  {
+    "match": "fill in",
+    "expand": "complete information, or substitute temporarily"
+  },
+  {
+    "match": "get off",
+    "expand": "leave a vehicle, or finish work"
+  },
+  {
+    "match": "give in",
+    "expand": "finally agree after resisting"
+  },
+  {
+    "match": "go over",
+    "expand": "review, or exceed"
+  },
+  {
+    "match": "hang on",
+    "expand": "wait, or hold tightly"
+  },
+  {
+    "match": "hang up",
+    "expand": "end a phone call"
+  },
+  {
+    "match": "keep up",
+    "expand": "maintain the same pace"
+  },
+  {
+    "match": "kick in",
+    "expand": "start to take effect"
+  },
+  {
+    "match": "lay off",
+    "expand": "dismiss from a job, or stop doing"
+  },
+  {
+    "match": "lead to",
+    "expand": "result in"
+  },
+  {
+    "match": "log off",
+    "expand": "sign out of a system"
+  },
+  {
+    "match": "make up",
+    "expand": "reconcile, or invent, or constitute"
+  },
+  {
+    "match": "mess up",
+    "expand": "make a mistake"
+  },
+  {
+    "match": "move in",
+    "expand": "start living in a new place"
+  },
+  {
+    "match": "move on",
+    "expand": "proceed to the next thing, or stop dwelling on the past"
+  },
+  {
+    "match": "pass up",
+    "expand": "decline an opportunity"
+  },
+  {
+    "match": "pay off",
+    "expand": "yield good results, or repay a debt fully"
+  },
+  {
+    "match": "pick on",
+    "expand": "bully or tease"
+  },
+  {
+    "match": "put off",
+    "expand": "postpone"
+  },
+  {
+    "match": "rely on",
+    "expand": "depend on"
+  },
+  {
+    "match": "set off",
+    "expand": "start a journey, or trigger"
+  },
+  {
+    "match": "take on",
+    "expand": "undertake a responsibility, or compete against"
+  },
+  {
+    "match": "team up",
+    "expand": "collaborate"
+  },
+  {
+    "match": "tidy up",
+    "expand": "clean and organize"
+  },
+  {
+    "match": "try out",
+    "expand": "test something, or audition"
+  },
+  {
+    "match": "warm up",
+    "expand": "prepare physically, or become friendlier"
+  },
+  {
+    "match": "wind up",
+    "expand": "end up, or finish"
+  },
+  {
+    "match": "wrap up",
+    "expand": "finish"
+  },
+  {
+    "match": "da bomb",
+    "expand": "excellent, the best"
+  },
+  {
+    "match": "skibidi",
+    "expand": "a nonsensical word used humorously in internet memes"
+  },
+  {
+    "match": "not the",
+    "expand": "an expression of surprise or disapproval at something"
+  },
+  {
+    "match": "capping",
+    "expand": "lying"
+  },
+  {
+    "match": "pull up",
+    "expand": "arrive at a location, often to confront or meet someone"
+  },
+  {
+    "match": "ping me",
+    "expand": "send me a quick message"
+  },
+  {
+    "match": "sync up",
+    "expand": "have a meeting to coordinate"
+  },
+  {
+    "match": "win win",
+    "expand": "a situation beneficial to everyone involved"
+  },
+  {
+    "match": "dumbass",
+    "expand": "a foolish person"
+  },
+  {
+    "match": "vamonos",
+    "expand": "let's go"
+  },
+  {
+    "match": "lay low",
+    "expand": "stay hidden and avoid attention"
+  },
+  {
+    "match": "wiseguy",
+    "expand": "a member of organized crime, often used informally"
+  },
+  {
+    "match": "no cap",
+    "expand": "honestly, I'm not exaggerating"
+  },
+  {
+    "match": "lowkey",
+    "expand": "a little bit, secretly"
+  },
+  {
+    "match": "bussin",
+    "expand": "extremely delicious"
+  },
+  {
+    "match": "goated",
+    "expand": "the greatest of all time"
+  },
+  {
+    "match": "delulu",
+    "expand": "delusional"
+  },
+  {
+    "match": "cringe",
+    "expand": "embarrassing to watch"
+  },
+  {
+    "match": "savage",
+    "expand": "bold and blunt, impressively harsh"
+  },
+  {
+    "match": "vibing",
+    "expand": "enjoying the mood, relaxing"
+  },
+  {
+    "match": "iconic",
+    "expand": "memorable and impressive"
+  },
+  {
+    "match": "pissed",
+    "expand": "very angry"
+  },
+  {
+    "match": "badass",
+    "expand": "impressively tough and cool"
+  },
+  {
+    "match": "my bad",
+    "expand": "I apologize, that was my mistake"
+  },
+  {
+    "match": "prolly",
+    "expand": "probably"
+  },
+  {
+    "match": "my man",
+    "expand": "a term of friendly address for a man"
+  },
+  {
+    "match": "lessgo",
+    "expand": "let's go"
+  },
+  {
+    "match": "on god",
+    "expand": "I swear, honestly"
+  },
+  {
+    "match": "w rizz",
+    "expand": "impressive charisma"
+  },
+  {
+    "match": "l take",
+    "expand": "a bad or wrong opinion"
+  },
+  {
+    "match": "add up",
+    "expand": "make sense, be logical"
+  },
+  {
+    "match": "dig up",
+    "expand": "discover by searching"
+  },
+  {
+    "match": "end up",
+    "expand": "eventually reach a situation"
+  },
+  {
+    "match": "fit in",
+    "expand": "belong, be accepted by a group"
+  },
+  {
+    "match": "get by",
+    "expand": "manage with difficulty"
+  },
+  {
+    "match": "get on",
+    "expand": "board a vehicle, or have a good relationship"
+  },
+  {
+    "match": "go off",
+    "expand": "explode, ring loudly, or start to spoil"
+  },
+  {
+    "match": "let on",
+    "expand": "reveal a secret"
+  },
+  {
+    "match": "log in",
+    "expand": "sign in to a system"
+  },
+  {
+    "match": "mix up",
+    "expand": "confuse"
+  },
+  {
+    "match": "wassup",
+    "expand": "a casual greeting, what's up"
+  },
+  {
+    "match": "rawdog",
+    "expand": "to do something with no preparation or distraction"
+  },
+  {
+    "match": "mewing",
+    "expand": "a jaw exercise technique claimed to improve facial structure"
+  },
+  {
+    "match": "cooked",
+    "expand": "in serious trouble, or doing very well depending on context"
+  },
+  {
+    "match": "bestie",
+    "expand": "a close friend"
+  },
+  {
+    "match": "reckon",
+    "expand": "think, suppose"
+  },
+  {
+    "match": "holler",
+    "expand": "to shout, or to contact someone"
+  },
+  {
+    "match": "ornery",
+    "expand": "stubborn and irritable"
+  },
+  {
+    "match": "hoagie",
+    "expand": "a long sandwich, a submarine sandwich"
+  },
+  {
+    "match": "supper",
+    "expand": "the evening meal"
+  },
+  {
+    "match": "dadgum",
+    "expand": "a mild exclamation of frustration"
+  },
+  {
+    "match": "yonder",
+    "expand": "over there"
+  },
+  {
+    "match": "buy in",
+    "expand": "agreement and support for an idea"
+  },
+  {
+    "match": "my ass",
+    "expand": "an expression of strong disbelief"
+  },
+  {
+    "match": "snitch",
+    "expand": "someone who informs on others to the police"
+  },
+  {
+    "match": "a mark",
+    "expand": "a chosen target for a scheme or crime"
+  },
+  {
+    "match": "muscle",
+    "expand": "hired enforcers providing physical intimidation"
+  },
+  {
+    "match": "slaps",
+    "expand": "is excellent"
+  },
+  {
+    "match": "clout",
+    "expand": "social influence and fame"
+  },
+  {
+    "match": "yikes",
+    "expand": "that's awkward or embarrassing"
+  },
+  {
+    "match": "basic",
+    "expand": "unoriginal, mainstream"
+  },
+  {
+    "match": "shook",
+    "expand": "shocked"
+  },
+  {
+    "match": "shade",
+    "expand": "a subtle insult"
+  },
+  {
+    "match": "based",
+    "expand": "admirably honest and unapologetic"
+  },
+  {
+    "match": "ratio",
+    "expand": "got far more disagreement than support"
+  },
+  {
+    "match": "extra",
+    "expand": "overly dramatic"
+  },
+  {
+    "match": "salty",
+    "expand": "bitter or annoyed"
+  },
+  {
+    "match": "fr fr",
+    "expand": "seriously, for real"
+  },
+  {
+    "match": "lmaoo",
+    "expand": "that's hilarious"
+  },
+  {
+    "match": "chill",
+    "expand": "relax, calm"
+  },
+  {
+    "match": "homie",
+    "expand": "close friend"
+  },
+  {
+    "match": "squad",
+    "expand": "close group of friends"
+  },
+  {
+    "match": "y'all",
+    "expand": "you all"
+  },
+  {
+    "match": "ain't",
+    "expand": "is not"
+  },
+  {
+    "match": "gonna",
+    "expand": "going to"
+  },
+  {
+    "match": "wanna",
+    "expand": "want to"
+  },
+  {
+    "match": "gotta",
+    "expand": "have got to"
+  },
+  {
+    "match": "hafta",
+    "expand": "have to"
+  },
+  {
+    "match": "kinda",
+    "expand": "kind of"
+  },
+  {
+    "match": "sorta",
+    "expand": "sort of"
+  },
+  {
+    "match": "lemme",
+    "expand": "let me"
+  },
+  {
+    "match": "gimme",
+    "expand": "give me"
+  },
+  {
+    "match": "dunno",
+    "expand": "do not know"
+  },
+  {
+    "match": "outta",
+    "expand": "out of"
+  },
+  {
+    "match": "lotta",
+    "expand": "a lot of"
+  },
+  {
+    "match": "finna",
+    "expand": "about to"
+  },
+  {
+    "match": "icymi",
+    "expand": "in case you missed it"
+  },
+  {
+    "match": "ilysm",
+    "expand": "I love you so much"
+  },
+  {
+    "match": "idgaf",
+    "expand": "I really don't care"
+  },
+  {
+    "match": "tryna",
+    "expand": "trying to"
+  },
+  {
+    "match": "lesgo",
+    "expand": "let's go"
+  },
+  {
+    "match": "yasss",
+    "expand": "yes, enthusiastically"
+  },
+  {
+    "match": "facts",
+    "expand": "that's absolutely true"
+  },
+  {
+    "match": "as if",
+    "expand": "that is very unlikely or unacceptable"
+  },
+  {
+    "match": "psych",
+    "expand": "just kidding, fooled you"
+  },
+  {
+    "match": "sigma",
+    "expand": "an independent, self-reliant, unconventional person"
+  },
+  {
+    "match": "gyatt",
+    "expand": "an exclamation of surprise, often about someone's appearance"
+  },
+  {
+    "match": "feral",
+    "expand": "behaving in a wild, uncontrolled way"
+  },
+  {
+    "match": "dying",
+    "expand": "laughing extremely hard, or extremely embarrassed"
+  },
+  {
+    "match": "mosey",
+    "expand": "walk slowly and casually"
+  },
+  {
+    "match": "asere",
+    "expand": "buddy, friend (Cuban slang)"
+  },
+  {
+    "match": "chico",
+    "expand": "dude, guy, used casually"
+  },
+  {
+    "match": "score",
+    "expand": "a successful theft or robbery"
+  },
+  {
+    "match": "heist",
+    "expand": "an organized robbery, usually large scale"
+  },
+  {
+    "match": "fence",
+    "expand": "someone who sells stolen goods"
+  },
+  {
+    "match": "a hit",
+    "expand": "a planned assassination or attack"
+  },
+  {
+    "match": "a cut",
+    "expand": "a share of profits from an illegal activity"
+  },
+  {
+    "match": "fire",
+    "expand": "excellent, amazing"
+  },
+  {
+    "match": "simp",
+    "expand": "someone who is overly devoted to impress someone they like"
+  },
+  {
+    "match": "stan",
+    "expand": "an extremely devoted fan"
+  },
+  {
+    "match": "drip",
+    "expand": "stylish fashionable clothing"
+  },
+  {
+    "match": "rizz",
+    "expand": "charisma, ability to attract someone romantically"
+  },
+  {
+    "match": "slay",
+    "expand": "did an excellent job, looked amazing"
+  },
+  {
+    "match": "woke",
+    "expand": "socially and politically aware"
+  },
+  {
+    "match": "vibe",
+    "expand": "a general feeling or atmosphere"
+  },
+  {
+    "match": "flex",
+    "expand": "show off"
+  },
+  {
+    "match": "mood",
+    "expand": "something very relatable"
+  },
+  {
+    "match": "imho",
+    "expand": "in my humble opinion"
+  },
+  {
+    "match": "ttyl",
+    "expand": "talk to you later"
+  },
+  {
+    "match": "omfg",
+    "expand": "oh my god"
+  },
+  {
+    "match": "stfu",
+    "expand": "stop talking, be quiet"
+  },
+  {
+    "match": "lmao",
+    "expand": "that's hilarious"
+  },
+  {
+    "match": "rofl",
+    "expand": "that's extremely funny"
+  },
+  {
+    "match": "sick",
+    "expand": "awesome, impressive"
+  },
+  {
+    "match": "dope",
+    "expand": "excellent, cool"
+  },
+  {
+    "match": "asap",
+    "expand": "as soon as possible"
+  },
+  {
+    "match": "fomo",
+    "expand": "fear of missing out"
+  },
+  {
+    "match": "fwiw",
+    "expand": "for what it's worth"
+  },
+  {
+    "match": "ootd",
+    "expand": "outfit of the day"
+  },
+  {
+    "match": "tldr",
+    "expand": "too long, did not read; in short"
+  },
+  {
+    "match": "yolo",
+    "expand": "you only live once"
+  },
+  {
+    "match": "rsvp",
+    "expand": "please respond"
+  },
+  {
+    "match": "eli5",
+    "expand": "explain it simply"
+  },
+  {
+    "match": "nsfw",
+    "expand": "not safe for work, inappropriate content"
+  },
+  {
+    "match": "tyvm",
+    "expand": "thank you very much"
+  },
+  {
+    "match": "imma",
+    "expand": "I am going to"
+  },
+  {
+    "match": "yaas",
+    "expand": "yes, enthusiastically"
+  },
+  {
+    "match": "bffs",
+    "expand": "best friends"
+  },
+  {
+    "match": "yeet",
+    "expand": "to throw something with force, or an exclamation of excitement"
+  },
+  {
+    "match": "welp",
+    "expand": "an expression of resignation, well then"
+  },
+  {
+    "match": "phat",
+    "expand": "excellent, cool"
+  },
+  {
+    "match": "word",
+    "expand": "I agree, that's true"
+  },
+  {
+    "match": "aura",
+    "expand": "a general impression of someone's personality or charisma"
+  },
+  {
+    "match": "tote",
+    "expand": "to carry"
+  },
+  {
+    "match": "yinz",
+    "expand": "you all, used in parts of Pennsylvania"
+  },
+  {
+    "match": "soda",
+    "expand": "a carbonated soft drink"
+  },
+  {
+    "match": "dale",
+    "expand": "okay, go ahead, come on"
+  },
+  {
+    "match": "mira",
+    "expand": "look, pay attention"
+  },
+  {
+    "match": "mami",
+    "expand": "a casual, friendly term of address for a woman"
+  },
+  {
+    "match": "papi",
+    "expand": "a casual, friendly term of address for a man"
+  },
+  {
+    "match": "turf",
+    "expand": "a gang's or group's claimed territory"
+  },
+  {
+    "match": "crew",
+    "expand": "a group of people working together, often on a criminal plan"
+  },
+  {
+    "match": "cap",
+    "expand": "a lie"
+  },
+  {
+    "match": "mid",
+    "expand": "mediocre, not impressive"
+  },
+  {
+    "match": "sus",
+    "expand": "suspicious"
+  },
+  {
+    "match": "bet",
+    "expand": "okay, agreed"
+  },
+  {
+    "match": "lit",
+    "expand": "amazing, exciting"
+  },
+  {
+    "match": "fml",
+    "expand": "my life is frustrating right now"
+  },
+  {
+    "match": "smh",
+    "expand": "shaking my head in disappointment"
+  },
+  {
+    "match": "ngl",
+    "expand": "not going to lie, honestly"
+  },
+  {
+    "match": "tbh",
+    "expand": "to be honest"
+  },
+  {
+    "match": "tbf",
+    "expand": "to be fair"
+  },
+  {
+    "match": "imo",
+    "expand": "in my opinion"
+  },
+  {
+    "match": "idk",
+    "expand": "I don't know"
+  },
+  {
+    "match": "idc",
+    "expand": "I don't care"
+  },
+  {
+    "match": "ikr",
+    "expand": "I know, right"
+  },
+  {
+    "match": "irl",
+    "expand": "in real life"
+  },
+  {
+    "match": "omw",
+    "expand": "on my way"
+  },
+  {
+    "match": "wyd",
+    "expand": "what are you doing"
+  },
+  {
+    "match": "hbu",
+    "expand": "how about you"
+  },
+  {
+    "match": "nvm",
+    "expand": "never mind"
+  },
+  {
+    "match": "afk",
+    "expand": "away from keyboard"
+  },
+  {
+    "match": "brb",
+    "expand": "be right back"
+  },
+  {
+    "match": "gtg",
+    "expand": "got to go"
+  },
+  {
+    "match": "lmk",
+    "expand": "let me know"
+  },
+  {
+    "match": "omg",
+    "expand": "oh my god"
+  },
+  {
+    "match": "wtf",
+    "expand": "what the hell"
+  },
+  {
+    "match": "lol",
+    "expand": "haha"
+  },
+  {
+    "match": "bro",
+    "expand": "friend"
+  },
+  {
+    "match": "fam",
+    "expand": "close friends, family"
+  },
+  {
+    "match": "cuz",
+    "expand": "because"
+  },
+  {
+    "match": "coz",
+    "expand": "because"
+  },
+  {
+    "match": "tho",
+    "expand": "though"
+  },
+  {
+    "match": "def",
+    "expand": "definitely"
+  },
+  {
+    "match": "gr8",
+    "expand": "great"
+  },
+  {
+    "match": "l8r",
+    "expand": "later"
+  },
+  {
+    "match": "thx",
+    "expand": "thanks"
+  },
+  {
+    "match": "pls",
+    "expand": "please"
+  },
+  {
+    "match": "plz",
+    "expand": "please"
+  },
+  {
+    "match": "fyi",
+    "expand": "for your information"
+  },
+  {
+    "match": "btw",
+    "expand": "by the way"
+  },
+  {
+    "match": "atm",
+    "expand": "at the moment"
+  },
+  {
+    "match": "diy",
+    "expand": "do it yourself"
+  },
+  {
+    "match": "eta",
+    "expand": "estimated time of arrival"
+  },
+  {
+    "match": "faq",
+    "expand": "frequently asked questions"
+  },
+  {
+    "match": "ftw",
+    "expand": "for the win"
+  },
+  {
+    "match": "hmu",
+    "expand": "contact me, hit me up"
+  },
+  {
+    "match": "ily",
+    "expand": "I love you"
+  },
+  {
+    "match": "mfw",
+    "expand": "my face when"
+  },
+  {
+    "match": "nbd",
+    "expand": "no big deal"
+  },
+  {
+    "match": "pov",
+    "expand": "point of view"
+  },
+  {
+    "match": "tba",
+    "expand": "to be announced"
+  },
+  {
+    "match": "tbd",
+    "expand": "to be determined"
+  },
+  {
+    "match": "wbu",
+    "expand": "what about you"
+  },
+  {
+    "match": "hbd",
+    "expand": "happy birthday"
+  },
+  {
+    "match": "aka",
+    "expand": "also known as"
+  },
+  {
+    "match": "wyo",
+    "expand": "what are you up to"
+  },
+  {
+    "match": "ima",
+    "expand": "I am going to"
+  },
+  {
+    "match": "bff",
+    "expand": "best friend"
+  },
+  {
+    "match": "duh",
+    "expand": "that is obvious"
+  },
+  {
+    "match": "meh",
+    "expand": "unimpressed, indifferent"
+  },
+  {
+    "match": "oof",
+    "expand": "an expression of sympathy for something unfortunate"
+  },
+  {
+    "match": "npc",
+    "expand": "someone who seems unoriginal or robotic, like a background character"
+  },
+  {
+    "match": "cop",
+    "expand": "to buy or get something"
+  },
+  {
+    "match": "ick",
+    "expand": "a sudden feeling of being turned off by someone"
+  },
+  {
+    "match": "era",
+    "expand": "a distinct phase or period in someone's life"
+  },
+  {
+    "match": "pop",
+    "expand": "a carbonated soft drink, used in some regions"
+  },
+  {
+    "match": "oye",
+    "expand": "hey, listen"
+  },
+  {
+    "match": "fr",
+    "expand": "for real, seriously"
+  },
+  {
+    "match": "rn",
+    "expand": "right now"
+  },
+  {
+    "match": "jk",
+    "expand": "just kidding"
+  },
+  {
+    "match": "b4",
+    "expand": "before"
+  },
+  {
+    "match": "nm",
+    "expand": "nothing much"
+  },
+  {
+    "match": "np",
+    "expand": "no problem"
+  },
+  {
+    "match": "yw",
+    "expand": "you're welcome"
+  },
+  {
+    "match": "gm",
+    "expand": "good morning"
+  },
+  {
+    "match": "gn",
+    "expand": "good night"
+  },
+  {
+    "match": "eh",
+    "expand": "indifferent, so-so"
+  }
+]
