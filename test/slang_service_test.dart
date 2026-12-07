@@ -22,6 +22,28 @@ void main() {
       expect(result.toLowerCase(), contains('about to'));
     });
 
+    test('uses neighboring context to choose an ambiguous dictionary sense',
+        () async {
+      final result = await SlangService.normalizeEnglishSlang(
+        'That was like hot dog down a hallway.',
+        context: 'They were having sex.',
+      );
+      expect(result, contains('the hot dog represents a penis'));
+    });
+
+    test('extracts only known file terms with counts and local examples',
+        () async {
+      final glossary = await SlangService.extractFileGlossary(
+        'No cap, I am finna go.\nNo cap, this is the truth.',
+      );
+      final noCap = glossary.firstWhere(
+        (entry) => (entry['term'] as String).toLowerCase() == 'no cap',
+      );
+      expect(noCap['occurrences'], 2);
+      expect((noCap['meaning'] as String).isNotEmpty, isTrue);
+      expect((noCap['examples'] as List).isNotEmpty, isTrue);
+    });
+
     test('does not soften profanity before the MT model receives it', () async {
       final result = await SlangService.normalizeEnglishSlang('Fucker');
       expect(result, 'Fucker');

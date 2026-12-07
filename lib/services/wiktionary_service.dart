@@ -235,10 +235,17 @@ class WiktionaryService {
   /// slang, colloquial, informal, vulgar, internet/texting, dialectal, or
   /// regional. General dictionary senses are retained in the database but are
   /// not substituted into ordinary translation text.
-  static Future<String> expandLabeledColloquialisms(String text) =>
-      _withDatabaseLock(() => _expandLabeledColloquialisms(text));
+  static Future<String> expandLabeledColloquialisms(
+    String text, {
+    String context = '',
+  }) => _withDatabaseLock(
+        () => _expandLabeledColloquialisms(text, context: context),
+      );
 
-  static Future<String> _expandLabeledColloquialisms(String text) async {
+  static Future<String> _expandLabeledColloquialisms(
+    String text, {
+    String context = '',
+  }) async {
     if (text.isEmpty) return text;
     final db = await _openDatabaseIfInstalled();
     if (db == null) return text;
@@ -329,7 +336,13 @@ class WiktionaryService {
       final first = words[index];
       final last = words[bestEnd];
       output.write(text.substring(cursor, first.start));
-      output.write(_selectContextualGloss(bestSenses, text, first.start, last.end));
+      output.write(_selectContextualGloss(
+        bestSenses,
+        text,
+        first.start,
+        last.end,
+        context: context,
+      ));
       cursor = last.end;
       index = bestEnd + 1;
     }
@@ -342,6 +355,7 @@ class WiktionaryService {
     String text,
     int start,
     int end,
+    {String context = ''},
   ) {
     const stopWords = <String>{
       'a', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'but', 'by', 'for',
@@ -356,6 +370,12 @@ class WiktionaryService {
         .map((match) => match[0]!.replaceAll('’', "'"))
         .where((word) => !stopWords.contains(word))
         .toSet();
+    if (context.isNotEmpty) {
+      nearby.addAll(RegExp(r"[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*")
+          .allMatches(context.toLowerCase())
+          .map((match) => match[0]!.replaceAll('’', "'"))
+          .where((word) => !stopWords.contains(word)));
+    }
     Map<String, Object?> selected = senses.first;
     var bestScore = -1;
     for (final sense in senses) {

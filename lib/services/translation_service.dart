@@ -164,6 +164,56 @@ class TranslationService {
     return TranslationResult(result, detectedLang: actualSource);
   }
 
+  /// Document translation uses the downloaded on-device model only. Unlike
+  /// interactive single-text translation, it never sends document contents to
+  /// the online fallback if a local model is unavailable or fails.
+  static Future<TranslationResult> translateLocalOnly({
+    required String text,
+    required String sourceLang,
+    required String targetLang,
+    String surroundingContext = '',
+  }) async {
+    if (text.trim().isEmpty) return TranslationResult('');
+
+    var actualSource = sourceLang;
+    if (sourceLang == 'auto') actualSource = await detectLanguage(text);
+    if (!isSupportedLocally(actualSource) ||
+        !isSupportedLocally(targetLang)) {
+      throw UnsupportedError(
+        'اللغة المحددة غير مدعومة في الترجمة المحلية: $actualSource → $targetLang',
+      );
+    }
+
+    if (actualSource == 'en' && targetLang == 'ar') {
+      final direct = await SlangService.directArabicProfanityTranslation(text);
+      if (direct != null) {
+        return TranslationResult(direct, detectedLang: actualSource);
+      }
+    }
+
+    var textToTranslate = text;
+    if (actualSource == 'en') {
+      textToTranslate = await SlangService.normalizeEnglishSlang(
+        text,
+        context: surroundingContext,
+      );
+    }
+    await ensureLanguageReady(actualSource);
+    await ensureLanguageReady(targetLang);
+    final translator = _translatorFor(actualSource, targetLang);
+    var result = await translator.translateText(textToTranslate);
+    result = await SlangService.replaceEchoedProfanity(
+      sourceText: text,
+      translatedText: result,
+      targetLang: targetLang,
+    );
+    if (actualSource == 'en' && _sameForEchoCheck(result, text)) {
+      final direct = await SlangService.directArabicProfanityTranslation(text);
+      if (direct != null) result = direct;
+    }
+    return TranslationResult(result, detectedLang: actualSource);
+  }
+
   static bool _sameForEchoCheck(String first, String second) {
     String normalize(String value) => value
         .toLowerCase()
@@ -174,24 +224,26 @@ class TranslationService {
   /// يقسّم النصوص الطويلة جدًا (مستندات بآلاف الصفحات) إلى دفعات آمنة،
   /// مع الحفاظ على حدود الفقرات قدر الإمكان.
   static List<String> chunkText(String text, {int maxChars = 4500}) {
+    if (maxChars < 1) throw ArgumentError.value(maxChars, 'maxChars');
     if (text.length <= maxChars) return [text];
-    final paragraphs = text.split('\n');
     final chunks = <String>[];
-    final buffer = StringBuffer();
-    for (final p in paragraphs) {
-      if (buffer.length + p.length + 1 > maxChars && buffer.isNotEmpty) {
-        chunks.add(buffer.toString());
-        buffer.clear();
-      }
-      if (p.length > maxChars) {
-        for (var i = 0; i < p.length; i += maxChars) {
-          chunks.add(p.substring(i, (i + maxChars).clamp(0, p.length)));
+    var start = 0;
+    while (start < text.length) {
+      var end = (start + maxChars).clamp(0, text.length).toInt();
+      if (end < text.length) {
+        final minimumBreak = start + (maxChars ~/ 2);
+        final newline = text.lastIndexOf('\n', end - 1);
+        if (newline >= minimumBreak) {
+          end = newline + 1;
+        } else {
+          final whitespace = text.lastIndexOf(RegExp(r'\s'), end - 1);
+          if (whitespace >= minimumBreak) end = whitespace + 1;
         }
-      } else {
-        buffer.writeln(p);
       }
+      if (end <= start) end = (start + maxChars).clamp(0, text.length).toInt();
+      chunks.add(text.substring(start, end));
+      start = end;
     }
-    if (buffer.isNotEmpty) chunks.add(buffer.toString());
     return chunks;
   }
 
