@@ -1,6 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/theme.dart';
 import '../services/document_service.dart';
@@ -31,7 +32,20 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
   @override
   void initState() {
     super.initState();
-    _refreshJobs();
+    _refreshJobs().then((_) => _resumePendingJobs());
+  }
+
+  Future<void> _resumePendingJobs() async {
+    final preferences = await SharedPreferences.getInstance();
+    if (!(preferences.getBool('auto_resume_jobs') ?? true) || !mounted) return;
+    final pending = _jobs.where((job) => !job.isComplete && job.completedChunks > 0).toList();
+    if (pending.isEmpty) return;
+    setState(() {
+      _job = pending.first;
+      _status = 'استئناف تلقائي من آخر مقطع محفوظ…';
+    });
+    await _loadArtifacts(pending.first.id);
+    await _runJobs(pending);
   }
 
   Future<void> _refreshJobs({String? selectId}) async {
@@ -67,48 +81,88 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
     });
   }
 
-  Future<void> _pickFile() async {
+  Future<void> _pickFiles() async {
     if (_working) return;
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['txt', 'pdf', 'docx'],
+      allowMultiple: true,
     );
-    if (result == null || result.files.single.path == null) return;
+    if (result == null || result.files.isEmpty) return;
+    final picked = result.files.where((file) => file.path != null).toList();
+    if (picked.isEmpty) return;
     setState(() {
       _loadingJobs = true;
-      _status = 'جارٍ بدء تجهيز الملف…';
+      _status = 'جارٍ تجهيز ${picked.length} ملفًا…';
       _previewPage = 0;
       _previews = const [];
       _glossary = const [];
     });
     try {
-      final job = await DocumentTranslationJobService.importFile(
-        pickedPath: result.files.single.path!,
-        fileName: result.files.single.name,
-        sourceLang: _sourceLang,
-        targetLang: _targetLang,
-        onStatus: (message) {
-          if (mounted) setState(() => _status = message);
-        },
-      );
+      final imported = <DocumentTranslationJob>[];
+      for (var index = 0; index < picked.length; index++) {
+        final file = picked[index];
+        final job = await DocumentTranslationJobService.importFile(
+          pickedPath: file.path!,
+          fileName: file.name,
+          sourceLang: _sourceLang,
+          targetLang: _targetLang,
+          onStatus: (message) {
+            if (mounted) setState(() => _status = '${index + 1}/${picked.length}: $message');
+          },
+        );
+        imported.add(job);
+      }
       if (!mounted) return;
       setState(() {
-        _job = job;
-        _sourceLang = job.sourceLang;
+        _job = imported.first;
+        _sourceLang = imported.first.sourceLang;
         _loadingJobs = false;
-        _status = job.isComplete
-            ? 'هذه المهمة مكتملة ويمكنك تصدير نتيجتها.'
-            : 'تم حفظ المهمة. تبدأ الترجمة المحلية الآن.';
+        _status = 'تم حفظ ${imported.length} مهمة. يبدأ الطابور المتوازي الآن.';
       });
-      await _refreshJobs(selectId: job.id);
-      if (!job.isComplete) await _runJob(job);
+      await _refreshJobs(selectId: imported.first.id);
+      final pending = imported.where((job) => !job.isComplete).toList();
+      if (pending.isNotEmpty) await _runJobs(pending);
     } catch (error) {
       if (!mounted) return;
       setState(() {
         _loadingJobs = false;
         _working = false;
-        _status = 'تعذر تجهيز الملف: $error';
+        _status = 'تعذر تجهيز الملفات: $error';
       });
+    }
+  }
+
+  Future<void> _runJobs(List<DocumentTranslationJob> jobs) async {
+    if (_working || jobs.isEmpty) return;
+    setState(() {
+      _working = true;
+      _status = 'تعمل ${jobs.length} مهمة عبر أربعة عمال متوازيين؛ كل مقطع محفوظ فورًا.';
+    });
+    try {
+      final finished = await DocumentTranslationJobService.translateMany(
+        jobs.map((job) => job.id),
+        onProgress: (updated) {
+          if (!mounted) return;
+          if (_job?.id == updated.id) setState(() => _job = updated);
+          if (updated.completedChunks == 1 || updated.status != 'running') {
+            _loadArtifacts(updated.id);
+          }
+        },
+      );
+      if (!mounted) return;
+      setState(() {
+        _working = false;
+        _status = 'اكتملت دفعة الترجمة وحُفظت ${finished.length} نتيجة داخل المكتبة.';
+      });
+      await _refreshJobs(selectId: _job?.id);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _working = false;
+        _status = 'توقفت الدفعة، لكن الأجزاء المكتملة محفوظة ويمكن استئنافها: $error';
+      });
+      await _refreshJobs(selectId: _job?.id);
     }
   }
 
@@ -218,6 +272,26 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
       );
     } catch (error) {
       _showMessage('تعذر إنشاء ملف PDF: $error');
+    }
+  }
+
+  Future<void> _mergeAllResults() async {
+    final completed = _jobs.where((job) => job.completedChunks > 0).toList();
+    if (completed.isEmpty) {
+      _showMessage('لا توجد نتائج محفوظة للدمج بعد.');
+      return;
+    }
+    try {
+      final file = await DocumentTranslationJobService.mergeResults(
+        completed.map((job) => job.id),
+        fileName: 'tarjuman_merged_${DateTime.now().millisecondsSinceEpoch}',
+      );
+      await Share.shareXFiles(
+        [XFile(file.path)],
+        text: 'ملف ترجمان برو المدموج — الأصل ثم الترجمة لكل ملف',
+      );
+    } catch (error) {
+      _showMessage('تعذر دمج الملفات: $error');
     }
   }
 
@@ -331,7 +405,7 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
                 ]),
                 const SizedBox(height: 14),
                 InkWell(
-                  onTap: _working || _loadingJobs ? null : _pickFile,
+                  onTap: _working || _loadingJobs ? null : _pickFiles,
                   borderRadius: BorderRadius.circular(20),
                   child: Container(
                     width: double.infinity,
@@ -346,7 +420,7 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
                           color: AppColors.gold, size: 32),
                       const SizedBox(height: 8),
                       const Text(
-                        'اختر ملف TXT أو PDF أو Word',
+                        'اختر ملفًا أو أكثر من TXT أو PDF أو Word',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: AppColors.textPrimary,
@@ -354,13 +428,19 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
                       ),
                       const SizedBox(height: 4),
                       const Text(
-                        'تُحفظ نسخة العمل ونتائج الأجزاء داخل مساحة التطبيق الخاصة.',
+                        'يدعم دفعات تتجاوز 30 ملفًا؛ تُحفظ كل نتيجة وتُستأنف تلقائيًا.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: AppColors.textMuted, fontSize: 12),
                       ),
                     ]),
                   ),
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: _working || _jobs.isEmpty ? null : _mergeAllResults,
+                  icon: const Icon(Icons.merge_type_rounded),
+                  label: const Text('دمج كل النتائج المحفوظة في ملف واحد'),
                 ),
                 if (_status.isNotEmpty) ...[
                   const SizedBox(height: 12),

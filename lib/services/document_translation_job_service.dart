@@ -531,10 +531,82 @@ class DocumentTranslationJobService {
     ));
     final sink = output.openWrite();
     try {
+      final chunks = await _chunksFor(job);
       for (var index = 0; index < job.completedChunks; index++) {
         final part = await _chunkFile(id, index);
         if (!await part.exists()) break;
+        sink.writeln('--- المقطع ${index + 1} | الأصل ---');
+        sink.writeln(chunks[index].trimRight());
+        sink.writeln('--- الترجمة ---');
         await sink.addStream(part.openRead());
+        sink.writeln('\n');
+      }
+      await sink.flush();
+    } finally {
+      await sink.close();
+    }
+    return output;
+  }
+
+  /// يترجم قائمة كبيرة دون إطلاق عشرات عمليات ML Kit في اللحظة نفسها.
+  /// يمكن تمرير أكثر من 30 مهمة؛ الطابور غير محدود اصطناعيًا، وأربعة عمال
+  /// متوازية تحفظ السرعة وتمنع استنزاف الذاكرة على الهواتف المتوسطة.
+  static Future<List<DocumentTranslationJob>> translateMany(
+    Iterable<String> ids, {
+    int parallelism = 4,
+    void Function(DocumentTranslationJob job)? onProgress,
+  }) async {
+    final queue = ids.toList(growable: false);
+    if (queue.isEmpty) return const [];
+    final workerCount = parallelism.clamp(1, 8).toInt();
+    var cursor = 0;
+    final results = <DocumentTranslationJob>[];
+
+    Future<void> worker() async {
+      while (true) {
+        final index = cursor++;
+        if (index >= queue.length) return;
+        final result = await translateOrResume(queue[index], onProgress: onProgress);
+        results.add(result);
+      }
+    }
+
+    await Future.wait(List<Future<void>>.generate(
+      workerCount > queue.length ? queue.length : workerCount,
+      (_) => worker(),
+    ));
+    results.sort((a, b) => a.fileName.compareTo(b.fileName));
+    return results;
+  }
+
+  /// يدمج النتائج المكتملة أو الجزئية في ملف واحد، مع فواصل واضحة بين الملفات.
+  static Future<File> mergeResults(Iterable<String> ids, {String? fileName}) async {
+    final jobs = <DocumentTranslationJob>[];
+    for (final id in ids) {
+      final job = await loadJob(id);
+      if (job != null && job.completedChunks > 0) jobs.add(job);
+    }
+    if (jobs.isEmpty) throw StateError('لا توجد نتائج محفوظة للدمج.');
+    final documents = await getApplicationDocumentsDirectory();
+    final directory = Directory(p.join(documents.path, 'TarjumanExports'));
+    await directory.create(recursive: true);
+    final output = File(p.join(directory.path, _safeName(fileName ?? 'tarjuman_merged') + '.txt'));
+    final sink = output.openWrite();
+    try {
+      for (var fileIndex = 0; fileIndex < jobs.length; fileIndex++) {
+        final job = jobs[fileIndex];
+        final chunks = await _chunksFor(job);
+        sink.writeln('===== ${job.fileName} (${job.targetLang}) =====');
+        for (var index = 0; index < job.completedChunks; index++) {
+          final part = await _chunkFile(job.id, index);
+          if (!await part.exists()) break;
+          sink.writeln('\n[الأصل]');
+          sink.writeln(chunks[index].trimRight());
+          sink.writeln('[الترجمة]');
+          await sink.addStream(part.openRead());
+          sink.writeln('\n');
+        }
+        if (fileIndex + 1 < jobs.length) sink.writeln('\n');
       }
       await sink.flush();
     } finally {

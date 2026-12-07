@@ -28,4 +28,6 @@ const List<LangOption> kLanguages = [
 class PrefKeys {
   static const sourceLang = 'source_lang';
   static const targetLang = 'target_lang';
+  static const liveTranslation = 'live_translation_enabled';
+  static const autoResumeJobs = 'auto_resume_jobs';
 }

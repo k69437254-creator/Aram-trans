@@ -5,6 +5,7 @@ import '../core/theme.dart';
 import '../core/constants.dart';
 import '../services/translation_service.dart';
 import '../services/wiktionary_service.dart';
+import '../services/live_translation_service.dart';
 import '../widgets/gradient_background.dart';
 import '../widgets/language_selector.dart';
 
@@ -17,6 +18,8 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   String _sourceLang = 'auto';
   String _targetLang = 'ar';
+  bool _liveTranslation = false;
+  bool _autoResumeJobs = true;
   bool _downloading = false;
   double _downloadProgress = 0;
   String _downloadStatus = '';
@@ -118,6 +121,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() {
       _sourceLang = sp.getString(PrefKeys.sourceLang) ?? 'auto';
       _targetLang = sp.getString(PrefKeys.targetLang) ?? 'ar';
+      _liveTranslation = sp.getBool(PrefKeys.liveTranslation) ?? false;
+      _autoResumeJobs = sp.getBool(PrefKeys.autoResumeJobs) ?? true;
     });
   }
 
@@ -125,6 +130,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final sp = await SharedPreferences.getInstance();
     await sp.setString(PrefKeys.sourceLang, _sourceLang);
     await sp.setString(PrefKeys.targetLang, _targetLang);
+    await sp.setBool(PrefKeys.liveTranslation, _liveTranslation);
+    await sp.setBool(PrefKeys.autoResumeJobs, _autoResumeJobs);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('تم حفظ اللغتين الافتراضيتين')),
@@ -213,6 +220,41 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 12),
               ElevatedButton(onPressed: _save, child: const Text('حفظ')),
+              const SizedBox(height: 28),
+              const Text('الترجمة الحية عبر التطبيقات',
+                  style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 6),
+              const Text(
+                'فعّل زر المساعد أو إشعار الترجمة من Android ليظهر فوق التطبيقات. يطلب التطبيق إذن الظهور فوق التطبيقات صراحة، ولا يقرأ محتوى أي تطبيق دون تفعيل المستخدم.',
+                style: TextStyle(color: AppColors.textMuted, fontSize: 12.5),
+              ),
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                value: _liveTranslation,
+                activeColor: AppColors.gold,
+                title: const Text('تفعيل الترجمة الحية', style: TextStyle(color: AppColors.textPrimary)),
+                subtitle: const Text('استمر في وضع الترجمة حتى توقفه يدويًا', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+                onChanged: (value) async {
+                  if (value && !await LiveTranslationService.requestOverlayPermission()) {
+                    if (mounted) setState(() => _liveTranslation = false);
+                    return;
+                  }
+                  final enabled = await LiveTranslationService.setLiveTranslationEnabled(value);
+                  if (mounted) setState(() => _liveTranslation = enabled || value);
+                  await _save();
+                },
+              ),
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                value: _autoResumeJobs,
+                activeColor: AppColors.gold,
+                title: const Text('استئناف المهام تلقائيًا', style: TextStyle(color: AppColors.textPrimary)),
+                subtitle: const Text('إعادة فتح المهام المتوقفة من آخر مقطع محفوظ', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+                onChanged: (value) async {
+                  setState(() => _autoResumeJobs = value);
+                  await _save();
+                },
+              ),
               const SizedBox(height: 28),
               const Text('العمل بلا إنترنت نهائيًا',
                   style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
