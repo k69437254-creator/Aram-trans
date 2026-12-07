@@ -354,9 +354,9 @@ class WiktionaryService {
     List<Map<String, Object?>> senses,
     String text,
     int start,
-    int end,
-    {String context = ''},
-  ) {
+    int end, {
+    String context = '',
+  }) {
     const stopWords = <String>{
       'a', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'but', 'by', 'for',
       'from', 'had', 'has', 'have', 'he', 'her', 'his', 'i', 'in', 'is', 'it',

@@ -346,8 +346,9 @@ class DocumentTranslationJobService {
       throw StateError('هذه المهمة قيد المعالجة بالفعل.');
     }
     try {
-      var job = await loadJob(id);
-      if (job == null) throw StateError('تعذر العثور على مهمة الترجمة.');
+      final loadedJob = await loadJob(id);
+      if (loadedJob == null) throw StateError('تعذر العثور على مهمة الترجمة.');
+      var job = loadedJob;
       final chunks = await _chunksFor(job);
       if (chunks.length != job.totalChunks) {
         job = job.copyWith(
