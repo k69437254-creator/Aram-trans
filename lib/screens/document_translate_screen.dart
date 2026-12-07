@@ -464,7 +464,7 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
                     _sectionTitle(
                       'قاموس هذا الملف',
                       subtitle:
-                          'مصطلحات من قاموس التطبيق ظهرت في الملف؛ أمثلتها محلية ولا تُرسل إلى خادم.',
+                          'ملف سياقي محلي من المعاني والكلمات التي تكررت حول المصطلحات؛ يساعد في ترجيحها أثناء الترجمة ولا يُرسل إلى خادم.',
                     ),
                     Container(
                       decoration: BoxDecoration(

@@ -31,6 +31,33 @@ void main() {
       expect(result, contains('the hot dog represents a penis'));
     });
 
+    test('uses the document-specific glossary prior for ambiguous senses',
+        () async {
+      final raw = await rootBundle.loadString('assets/data/slang_glossary.json');
+      final rows = (jsonDecode(raw) as List<dynamic>)
+          .where((row) =>
+              (row['match'] as String).toLowerCase() ==
+              'hot dog down a hallway')
+          .toList();
+      expect(rows.length, greaterThan(1));
+      final selectedMeaning = rows.last['expand'] as String;
+      final profile = FileGlossaryProfile.fromRows(<Map<String, dynamic>>[
+        {
+          'term': 'hot dog down a hallway',
+          'meaning': selectedMeaning,
+          'occurrences': 40,
+          'contextWords': ['unusual-document-context'],
+        },
+      ]);
+
+      final result = await SlangService.normalizeEnglishSlang(
+        'hot dog down a hallway',
+        fileGlossary: profile,
+      );
+
+      expect(result, contains(selectedMeaning));
+    });
+
     test('extracts only known file terms with counts and local examples',
         () async {
       final glossary = await SlangService.extractFileGlossary(
@@ -42,6 +69,7 @@ void main() {
       expect(noCap['occurrences'], 2);
       expect((noCap['meaning'] as String).isNotEmpty, isTrue);
       expect((noCap['examples'] as List).isNotEmpty, isTrue);
+      expect((noCap['contextWords'] as List).isNotEmpty, isTrue);
     });
 
     test('does not soften profanity before the MT model receives it', () async {

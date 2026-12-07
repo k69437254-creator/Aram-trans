@@ -172,6 +172,7 @@ class TranslationService {
     required String sourceLang,
     required String targetLang,
     String surroundingContext = '',
+    FileGlossaryProfile? fileGlossary,
   }) async {
     if (text.trim().isEmpty) return TranslationResult('');
 
@@ -196,6 +197,7 @@ class TranslationService {
       textToTranslate = await SlangService.normalizeEnglishSlang(
         text,
         context: surroundingContext,
+        fileGlossary: fileGlossary,
       );
     }
     await ensureLanguageReady(actualSource);

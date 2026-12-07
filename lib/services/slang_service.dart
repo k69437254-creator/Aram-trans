@@ -13,6 +13,12 @@ class SlangService {
   static final RegExp _wordPattern =
       RegExp(r"[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*");
   static final RegExp _joinerPattern = RegExp(r'^[\s-]+$');
+  static const Set<String> _contextStopWords = <String>{
+    'a', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'but', 'by', 'for',
+    'from', 'had', 'has', 'have', 'he', 'her', 'his', 'i', 'in', 'is', 'it',
+    'me', 'my', 'of', 'on', 'or', 'our', 'she', 'that', 'the', 'their',
+    'them', 'they', 'this', 'to', 'was', 'we', 'were', 'with', 'you', 'your',
+  };
 
   static Future<void> _ensureLoaded() async {
     if (_root != null) return;
@@ -66,6 +72,7 @@ class SlangService {
   static Future<String> normalizeEnglishSlang(
     String text, {
     String context = '',
+    FileGlossaryProfile? fileGlossary,
   }) async {
     await _ensureLoaded();
     await _ensureArabicProfanityLoaded();
@@ -113,12 +120,14 @@ class SlangService {
         continue;
       }
       output.write(text.substring(cursor, first.start));
+      final normalizedTerm = matchedTerm.replaceAll('’', "'");
       output.write(_selectSense(
         bestSenses,
         text,
         first.start,
         last.end,
         context: context,
+        fileSenses: fileGlossary?.sensesFor(normalizedTerm),
       ).expand);
       cursor = last.end;
       i = bestEnd + 1;
@@ -136,7 +145,7 @@ class SlangService {
   /// It does not invent definitions for unknown expressions.
   static Future<List<Map<String, Object?>>> extractFileGlossary(
     String text, {
-    int limit = 120,
+    int limit = 20000,
     int exampleLimit = 2,
   }) async {
     await _ensureLoaded();
@@ -197,6 +206,17 @@ class SlangService {
           () => _FileGlossaryStat(selected.match, selected.expand),
         );
         stat.occurrences++;
+        final excluded = _wordPattern
+            .allMatches(line.substring(first.start, last.end).toLowerCase())
+            .map((match) => match[0]!.replaceAll('’', "'"))
+            .toSet();
+        for (final match in _wordPattern.allMatches(context.toLowerCase())) {
+          final word = match[0]!.replaceAll('’', "'");
+          if (!_contextStopWords.contains(word) && !excluded.contains(word)) {
+            stat.contextCounts.update(word, (count) => count + 1,
+                ifAbsent: () => 1);
+          }
+        }
         final example = line.trim();
         if (stat.examples.length < exampleLimit &&
             example.isNotEmpty &&
@@ -218,6 +238,7 @@ class SlangService {
           'term': stat.term,
           'meaning': stat.meaning,
           'occurrences': stat.occurrences,
+          'contextWords': stat.topContextWords,
           'examples': stat.examples,
         }).toList(growable: false);
   }
@@ -228,6 +249,7 @@ class SlangService {
     int start,
     int end, {
     String context = '',
+    Map<String, FileGlossarySenseProfile>? fileSenses,
   }) {
     if (senses.length == 1) return senses.first;
     final left = start > 100 ? start - 100 : 0;
@@ -244,7 +266,14 @@ class SlangService {
     var selected = senses.first;
     var bestScore = -1;
     for (final sense in senses) {
-      final score = sense.cues.intersection(nearby).length;
+      final fileSense = fileSenses?[sense.expand];
+      final fileEvidence = ((fileSense?.contextWords.intersection(nearby).length ??
+                      0) *
+                  10 +
+              (fileSense?.occurrences ?? 0).clamp(0, 9))
+          .clamp(0, 99)
+          .toInt();
+      final score = sense.cues.intersection(nearby).length * 100 + fileEvidence;
       if (score > bestScore) {
         bestScore = score;
         selected = sense;
@@ -308,6 +337,54 @@ class _FileGlossaryStat {
   final String meaning;
   int occurrences = 0;
   final List<String> examples = <String>[];
+  final Map<String, int> contextCounts = <String, int>{};
 
   _FileGlossaryStat(this.term, this.meaning);
+
+  List<String> get topContextWords {
+    final entries = contextCounts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    return entries.take(24).map((entry) => entry.key).toList(growable: false);
+  }
+}
+
+class FileGlossarySenseProfile {
+  final int occurrences;
+  final Set<String> contextWords;
+
+  const FileGlossarySenseProfile({
+    required this.occurrences,
+    required this.contextWords,
+  });
+}
+
+class FileGlossaryProfile {
+  final Map<String, Map<String, FileGlossarySenseProfile>> _terms;
+
+  const FileGlossaryProfile._(this._terms);
+
+  factory FileGlossaryProfile.fromRows(Iterable<Map<String, dynamic>> rows) {
+    final terms = <String, Map<String, FileGlossarySenseProfile>>{};
+    for (final row in rows) {
+      final rawTerm = row['term'];
+      final rawMeaning = row['meaning'];
+      if (rawTerm is! String || rawMeaning is! String) continue;
+      final term = rawTerm.toLowerCase().replaceAll('’', "'").trim();
+      final words = (row['contextWords'] as List<dynamic>?)
+              ?.whereType<String>()
+              .map((word) => word.toLowerCase())
+              .toSet() ??
+          <String>{};
+      final occurrences = (row['occurrences'] as num?)?.toInt() ?? 0;
+      (terms[term] ??= <String, FileGlossarySenseProfile>{})[rawMeaning] =
+          FileGlossarySenseProfile(
+        occurrences: occurrences,
+        contextWords: words,
+      );
+    }
+    return FileGlossaryProfile._(terms);
+  }
+
+  Map<String, FileGlossarySenseProfile>? sensesFor(String term) =>
+      _terms[term.toLowerCase().replaceAll('’', "'").trim()];
 }

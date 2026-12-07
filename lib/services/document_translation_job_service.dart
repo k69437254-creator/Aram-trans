@@ -137,6 +137,8 @@ class DocumentTranslationJobService {
   static final Set<String> _activeJobs = <String>{};
   static String? _cachedJobId;
   static List<String>? _cachedChunks;
+  static String? _cachedGlossaryJobId;
+  static FileGlossaryProfile? _cachedGlossary;
 
   static Future<Directory> _root() async {
     final support = await getApplicationSupportDirectory();
@@ -170,6 +172,44 @@ class DocumentTranslationJobService {
     _cachedJobId = job.id;
     _cachedChunks = chunks;
     return chunks;
+  }
+
+  static Future<FileGlossaryProfile?> _glossaryFor(
+    DocumentTranslationJob job,
+  ) async {
+    if (_cachedGlossaryJobId == job.id) return _cachedGlossary;
+    try {
+      final root = await _root();
+      final file = File(p.join(root.path, job.id, 'file_glossary.json'));
+      var rows = await readFileGlossary(job.id);
+      final needsRefresh = !await file.exists() ||
+          rows.any((row) => !row.containsKey('contextWords'));
+      if (needsRefresh) {
+        final source = File(job.extractedPath);
+        if (await source.exists()) {
+          final glossary = await SlangService.extractFileGlossary(
+            await source.readAsString(),
+          );
+          await file.writeAsString(jsonEncode(glossary), flush: true);
+          rows = glossary
+              .map((row) => Map<String, dynamic>.from(row))
+              .toList(growable: false);
+          await _save(job.copyWith(
+            recognizedGlossaryTerms: rows.length,
+            updatedAt: DateTime.now().toUtc().toIso8601String(),
+          ));
+        }
+      }
+      _cachedGlossaryJobId = job.id;
+      _cachedGlossary = rows.isEmpty ? null : FileGlossaryProfile.fromRows(rows);
+      return _cachedGlossary;
+    } catch (_) {
+      // The dictionary profile is an enhancement; a bad local cache must not
+      // prevent translation with the bundled lexicon and adjacent context.
+      _cachedGlossaryJobId = job.id;
+      _cachedGlossary = null;
+      return null;
+    }
   }
 
   static Future<void> _save(DocumentTranslationJob job) async {
@@ -317,6 +357,10 @@ class DocumentTranslationJobService {
         recognizedGlossaryTerms: glossary.length,
         updatedAt: DateTime.now().toUtc().toIso8601String(),
       );
+      _cachedGlossaryJobId = id;
+      _cachedGlossary = FileGlossaryProfile.fromRows(
+        glossary.map((row) => Map<String, dynamic>.from(row)),
+      );
       await _save(updated);
       return updated;
     } catch (error) {
@@ -350,6 +394,7 @@ class DocumentTranslationJobService {
       if (loadedJob == null) throw StateError('تعذر العثور على مهمة الترجمة.');
       var job = loadedJob;
       final chunks = await _chunksFor(job);
+      final fileGlossary = await _glossaryFor(job);
       if (chunks.length != job.totalChunks) {
         job = job.copyWith(
           totalChunks: chunks.length,
@@ -392,6 +437,7 @@ class DocumentTranslationJobService {
             sourceLang: job.sourceLang,
             targetLang: job.targetLang,
             surroundingContext: context,
+            fileGlossary: fileGlossary,
           );
           final translatedText =
               result.text.replaceFirst(RegExp(r'[\s\r\n]+$'), '');
