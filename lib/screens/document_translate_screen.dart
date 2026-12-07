@@ -28,6 +28,7 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
   List<DocumentTranslationJob> _jobs = const [];
   List<DocumentTranslationPreview> _previews = const [];
   List<Map<String, dynamic>> _glossary = const [];
+  final Set<String> _runningBatchIds = <String>{};
 
   @override
   void initState() {
@@ -139,6 +140,9 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
       _working = true;
       _status = 'تعمل ${jobs.length} مهمة عبر أربعة عمال متوازيين؛ كل مقطع محفوظ فورًا.';
     });
+    _runningBatchIds
+      ..clear()
+      ..addAll(jobs.map((job) => job.id));
     try {
       final finished = await DocumentTranslationJobService.translateMany(
         jobs.map((job) => job.id),
@@ -155,6 +159,7 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
         _working = false;
         _status = 'اكتملت دفعة الترجمة وحُفظت ${finished.length} نتيجة داخل المكتبة.';
       });
+      _runningBatchIds.clear();
       await _refreshJobs(selectId: _job?.id);
     } catch (error) {
       if (!mounted) return;
@@ -162,6 +167,7 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
         _working = false;
         _status = 'توقفت الدفعة، لكن الأجزاء المكتملة محفوظة ويمكن استئنافها: $error';
       });
+      _runningBatchIds.clear();
       await _refreshJobs(selectId: _job?.id);
     }
   }
@@ -174,6 +180,9 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
       _status = 'الترجمة على الجهاز فقط؛ سيُحفظ كل مقطع فور اكتماله.';
       _previewPage = 0;
     });
+    _runningBatchIds
+      ..clear()
+      ..add(job.id);
     try {
       final finished = await DocumentTranslationJobService.translateOrResume(
         job.id,
@@ -199,6 +208,7 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
         _job = finished;
         _working = false;
       });
+      _runningBatchIds.clear();
       await _refreshJobs(selectId: finished.id);
     } catch (error) {
       if (!mounted) return;
@@ -206,14 +216,16 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
         _working = false;
         _status = 'توقف التنفيذ؛ يمكنك المحاولة مجددًا دون فقد الأجزاء المحفوظة. $error';
       });
+      _runningBatchIds.clear();
       await _refreshJobs(selectId: job.id);
     }
   }
 
   void _pauseJob() {
-    final job = _job;
-    if (job == null || !_working) return;
-    DocumentTranslationJobService.requestPause(job.id);
+    if (!_working || _runningBatchIds.isEmpty) return;
+    for (final id in _runningBatchIds) {
+      DocumentTranslationJobService.requestPause(id);
+    }
     setState(() => _status = 'سيُوقف التطبيق بعد حفظ المقطع الجاري…');
   }
 
@@ -338,9 +350,10 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
 
   @override
   void dispose() {
-    final job = _job;
-    if (_working && job != null) {
-      DocumentTranslationJobService.requestPause(job.id);
+    if (_working) {
+      for (final id in _runningBatchIds) {
+        DocumentTranslationJobService.requestPause(id);
+      }
     }
     super.dispose();
   }
@@ -607,20 +620,51 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
                                     fontWeight: FontWeight.w700),
                               ),
                               const SizedBox(height: 6),
-                              SelectableText(
-                                preview.source,
-                                style: const TextStyle(
-                                    color: AppColors.textMuted,
-                                    fontSize: 12,
-                                    height: 1.45),
-                              ),
-                              const Divider(color: AppColors.bgCardAlt),
-                              SelectableText(
-                                preview.translated,
-                                textDirection: TextDirection.rtl,
-                                style: const TextStyle(
-                                    color: AppColors.textPrimary, height: 1.55),
-                              ),
+                              ...((preview.pairs.isEmpty
+                                      ? [DocumentTranslationPair(
+                                          source: preview.source,
+                                          translated: preview.translated,
+                                        )]
+                                      : preview.pairs)
+                                  .map((pair) => Container(
+                                        margin: const EdgeInsets.only(bottom: 10),
+                                        padding: const EdgeInsets.all(11),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.bgCardAlt,
+                                          borderRadius: BorderRadius.circular(12),
+                                          border: Border.all(
+                                            color: AppColors.gold.withOpacity(0.14),
+                                          ),
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                                          children: [
+                                            SelectableText(
+                                              pair.source,
+                                              style: const TextStyle(
+                                                color: AppColors.textMuted,
+                                                fontSize: 12,
+                                                height: 1.45,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 6),
+                                            const Divider(
+                                              height: 1,
+                                              color: AppColors.bgCard,
+                                            ),
+                                            const SizedBox(height: 6),
+                                            SelectableText(
+                                              pair.translated,
+                                              textDirection: TextDirection.rtl,
+                                              style: const TextStyle(
+                                                color: AppColors.textPrimary,
+                                                height: 1.55,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ))),
                             ],
                           ),
                         )),

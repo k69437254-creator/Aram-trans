@@ -122,9 +122,21 @@ class DocumentTranslationPreview {
   final int chunkIndex;
   final String source;
   final String translated;
+  final List<DocumentTranslationPair> pairs;
 
   const DocumentTranslationPreview({
     required this.chunkIndex,
+    required this.source,
+    required this.translated,
+    this.pairs = const [],
+  });
+}
+
+class DocumentTranslationPair {
+  final String source;
+  final String translated;
+
+  const DocumentTranslationPair({
     required this.source,
     required this.translated,
   });
@@ -183,7 +195,8 @@ class DocumentTranslationJobService {
       final file = File(p.join(root.path, job.id, 'file_glossary.json'));
       var rows = await readFileGlossary(job.id);
       final needsRefresh = !await file.exists() ||
-          rows.any((row) => !row.containsKey('contextWords'));
+          rows.any((row) => !row.containsKey('contextWords') ||
+              ((row['meaning'] as String?) ?? '').toLowerCase().contains('used to'));
       if (needsRefresh) {
         final source = File(job.extractedPath);
         if (await source.exists()) {
@@ -379,6 +392,47 @@ class DocumentTranslationJobService {
     return _reconcile(await _readManifest(file));
   }
 
+  static List<String> _sentenceSegments(String text) {
+    final segments = text
+        .split(RegExp(r'(?<=[.!?؟。！？…])\s+|\r?\n+'))
+        .map((part) => part.trim())
+        .where((part) => part.isNotEmpty)
+        .toList(growable: false);
+    return segments.isEmpty ? <String>[text.trim()] : segments;
+  }
+
+  static String _encodePairs(List<Map<String, String>> pairs) => jsonEncode({
+        'version': 2,
+        'pairs': pairs,
+      });
+
+  static Future<List<Map<String, String>>> _readPairs(
+    File file,
+    String source,
+  ) async {
+    final raw = await file.readAsString();
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final rows = decoded['pairs'];
+      if (rows is List) {
+        final pairs = rows
+            .whereType<Map<String, dynamic>>()
+            .map((row) => <String, String>{
+                  'source': row['source'] as String? ?? '',
+                  'translation': row['translation'] as String? ?? '',
+                })
+            .where((row) => row['source']!.isNotEmpty)
+            .toList(growable: false);
+        if (pairs.isNotEmpty) return pairs;
+      }
+    } catch (_) {
+      // Older jobs stored plain translated text; keep them readable.
+    }
+    return <Map<String, String>>[
+      {'source': source.trim(), 'translation': raw.trim()},
+    ];
+  }
+
   /// Translates one stored chunk at a time and commits each result atomically.
   /// Closing the screen/app may interrupt the current chunk; completed chunks
   /// are retained and the interrupted chunk is retried on the next resume.
@@ -432,19 +486,33 @@ class DocumentTranslationJobService {
         final after = index + 1 >= chunks.length ? '' : _head(chunks[index + 1], 700);
         final context = [before, after].where((part) => part.isNotEmpty).join('\n');
         try {
-          final result = await TranslationService.translateLocalOnly(
-            text: chunks[index],
-            sourceLang: job.sourceLang,
-            targetLang: job.targetLang,
-            surroundingContext: context,
-            fileGlossary: fileGlossary,
-          );
-          final translatedText =
-              result.text.replaceFirst(RegExp(r'[\s\r\n]+$'), '');
+          final pairs = <Map<String, String>>[];
+          final sentences = _sentenceSegments(chunks[index]);
+          for (var sentenceIndex = 0; sentenceIndex < sentences.length; sentenceIndex++) {
+            final sentenceBefore = sentenceIndex == 0
+                ? context
+                : sentences[sentenceIndex - 1];
+            final sentenceAfter = sentenceIndex + 1 >= sentences.length
+                ? ''
+                : sentences[sentenceIndex + 1];
+            final result = await TranslationService.translateLocalOnly(
+              text: sentences[sentenceIndex],
+              sourceLang: job.sourceLang,
+              targetLang: job.targetLang,
+              surroundingContext: [sentenceBefore, sentenceAfter]
+                  .where((part) => part.isNotEmpty)
+                  .join('\n'),
+              fileGlossary: fileGlossary,
+            );
+            pairs.add({
+              'source': sentences[sentenceIndex],
+              'translation': result.text.trim(),
+            });
+          }
           final partFile = await _chunkFile(id, index);
           final temporary = File('${partFile.path}.tmp');
           await temporary.writeAsString(
-            '$translatedText${_endingSeparator(chunks[index], index + 1 == chunks.length)}',
+            _encodePairs(pairs),
             flush: true,
           );
           if (await partFile.exists()) await partFile.delete();
@@ -501,10 +569,17 @@ class DocumentTranslationJobService {
     for (var index = start; index < end; index++) {
       final partFile = await _chunkFile(id, index);
       if (!await partFile.exists()) continue;
+      final pairs = await _readPairs(partFile, chunks[index]);
       previews.add(DocumentTranslationPreview(
         chunkIndex: index,
         source: chunks[index],
-        translated: await partFile.readAsString(),
+        translated: pairs.map((pair) => pair['translation']!).join('\n'),
+        pairs: pairs
+            .map((pair) => DocumentTranslationPair(
+                  source: pair['source']!,
+                  translated: pair['translation']!,
+                ))
+            .toList(growable: false),
       ));
     }
     return previews;
@@ -535,11 +610,14 @@ class DocumentTranslationJobService {
       for (var index = 0; index < job.completedChunks; index++) {
         final part = await _chunkFile(id, index);
         if (!await part.exists()) break;
-        sink.writeln('--- المقطع ${index + 1} | الأصل ---');
-        sink.writeln(chunks[index].trimRight());
-        sink.writeln('--- الترجمة ---');
-        await sink.addStream(part.openRead());
-        sink.writeln('\n');
+        final pairs = await _readPairs(part, chunks[index]);
+        for (final pair in pairs) {
+          sink.writeln('[الأصل]');
+          sink.writeln(pair['source']);
+          sink.writeln('[الترجمة]');
+          sink.writeln(pair['translation']);
+          sink.writeln('');
+        }
       }
       await sink.flush();
     } finally {
@@ -600,11 +678,13 @@ class DocumentTranslationJobService {
         for (var index = 0; index < job.completedChunks; index++) {
           final part = await _chunkFile(job.id, index);
           if (!await part.exists()) break;
-          sink.writeln('\n[الأصل]');
-          sink.writeln(chunks[index].trimRight());
-          sink.writeln('[الترجمة]');
-          await sink.addStream(part.openRead());
-          sink.writeln('\n');
+          final pairs = await _readPairs(part, chunks[index]);
+          for (final pair in pairs) {
+            sink.writeln('\n[الأصل]');
+            sink.writeln(pair['source']);
+            sink.writeln('[الترجمة]');
+            sink.writeln(pair['translation']);
+          }
         }
         if (fileIndex + 1 < jobs.length) sink.writeln('\n');
       }

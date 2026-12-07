@@ -22,6 +22,14 @@ void main() {
       expect(result.toLowerCase(), contains('about to'));
     });
 
+    test('expands common social abbreviations into translatable context',
+        () async {
+      final result = await SlangService.normalizeEnglishSlang('idk tbh, ngl');
+      expect(result, contains('I do not know'));
+      expect(result, contains('to be honest'));
+      expect(result, contains('not going to lie'));
+    });
+
     test('uses neighboring context to choose an ambiguous dictionary sense',
         () async {
       final result = await SlangService.normalizeEnglishSlang(

@@ -13,6 +13,31 @@ class SlangService {
   static final RegExp _wordPattern =
       RegExp(r"[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*");
   static final RegExp _joinerPattern = RegExp(r'^[\s-]+$');
+  static const Map<String, String> _socialExpansions = <String, String>{
+    'idk': 'I do not know',
+    'imo': 'in my opinion',
+    'imho': 'in my honest opinion',
+    'tbh': 'to be honest',
+    'ngl': 'not going to lie',
+    'brb': 'be right back',
+    'btw': 'by the way',
+    'fyi': 'for your information',
+    'rn': 'right now',
+    'irl': 'in real life',
+    'lmk': 'let me know',
+    'dm me': 'send me a private message',
+    'fr': 'for real',
+    'no cap': 'this is completely true, with no exaggeration',
+    'lowkey': 'quietly or somewhat',
+    'highkey': 'openly and strongly',
+    'sus': 'suspicious or untrustworthy',
+    'ghosted': 'stopped replying and disappeared',
+    'flexing': 'showing off',
+    'salty': 'upset or resentful',
+    'based': 'confidently expressing an unapologetic opinion',
+    'ratioed': 'received much more disagreement than support online',
+    'goated': 'regarded as one of the greatest',
+  };
   static const Set<String> _contextStopWords = <String>{
     'a', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'but', 'by', 'for',
     'from', 'had', 'has', 'have', 'he', 'her', 'his', 'i', 'in', 'is', 'it',
@@ -33,11 +58,16 @@ class SlangService {
               <String>{};
           return _Entry(
             row['match'] as String,
-            row['expand'] as String,
+            _compactMeaning(row['expand'] as String),
             cues,
           );
         })
-        .toList(growable: false);
+        .toList(growable: true);
+    list.addAll(_socialExpansions.entries.map((entry) => _Entry(
+          entry.key,
+          entry.value,
+          const <String>{},
+        )));
 
     final root = _TrieNode();
     for (final entry in list) {
@@ -140,6 +170,27 @@ class SlangService {
     );
   }
 
+  /// Dictionary definitions are evidence for the MT model, not text to show
+  /// the user. Remove meta-language such as "used to indicate" so the model
+  /// receives the actual concept instead of translating the glossary label.
+  static String _compactMeaning(String meaning) {
+    var value = meaning.trim();
+    value = value.replaceFirst(
+      RegExp(r'^(?:(?:a |an )?(?:term|phrase|expression) )?(?:is )?used to (?:indicate|describe|refer to|denote)\s+', caseSensitive: false),
+      '',
+    );
+    value = value.replaceFirst(
+      RegExp(r'^(?:a |an )?(?:term|phrase|expression) for\s+', caseSensitive: false),
+      '',
+    );
+    value = value.replaceFirst(
+      RegExp(r'^(?:it )?means\s+', caseSensitive: false),
+      '',
+    );
+    value = value.replaceAll(RegExp(r'\s+'), ' ').trim();
+    return value.isEmpty ? meaning.trim() : value;
+  }
+
   /// Scans a source document against the bundled slang lexicon and returns the
   /// senses actually matched, usage counts, and a few local source examples.
   /// It does not invent definitions for unknown expressions.
@@ -236,7 +287,7 @@ class SlangService {
       });
     return ordered.take(limit).map((stat) => <String, Object?>{
           'term': stat.term,
-          'meaning': stat.meaning,
+          'meaning': _compactMeaning(stat.meaning),
           'occurrences': stat.occurrences,
           'contextWords': stat.topContextWords,
           'examples': stat.examples,

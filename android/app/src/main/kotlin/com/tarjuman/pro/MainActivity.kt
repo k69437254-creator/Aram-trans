@@ -38,16 +38,22 @@ class MainActivity : FlutterActivity() {
                             getSharedPreferences(preferencesName, MODE_PRIVATE)
                                 .edit().putBoolean("enabled", enabled).apply()
                             val serviceIntent = Intent(this, LiveAssistantService::class.java)
-                            if (enabled) {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                    startForegroundService(serviceIntent)
+                            try {
+                                if (enabled) {
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                        startForegroundService(serviceIntent)
+                                    } else {
+                                        startService(serviceIntent)
+                                    }
                                 } else {
-                                    startService(serviceIntent)
+                                    stopService(serviceIntent)
                                 }
-                            } else {
-                                stopService(serviceIntent)
+                                result.success(true)
+                            } catch (error: Throwable) {
+                                getSharedPreferences(preferencesName, MODE_PRIVATE)
+                                    .edit().putBoolean("enabled", false).apply()
+                                result.success(false)
                             }
-                            result.success(true)
                         }
                     }
                     else -> result.notImplemented()

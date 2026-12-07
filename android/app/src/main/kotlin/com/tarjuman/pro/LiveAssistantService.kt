@@ -15,12 +15,17 @@ class LiveAssistantService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            startForeground(1001, LiveNotification.create(this))
-        }
-        if (!Settings.canDrawOverlays(this)) return
-        windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        bubble = TextView(this).apply {
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                startForeground(1001, LiveNotification.create(this))
+            }
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M &&
+                !Settings.canDrawOverlays(this)) {
+                stopSelf()
+                return
+            }
+            windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+            bubble = TextView(this).apply {
             text = "ترجم"
             textSize = 12f
             setTextColor(0xFF231806.toInt())
@@ -31,27 +36,36 @@ class LiveAssistantService : Service() {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 })
             }
-        }
-        val type = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            }
+            val type = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
         } else {
             @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE
         }
-        val params = WindowManager.LayoutParams(
+            val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             type,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT,
-        ).apply {
-            gravity = Gravity.CENTER_VERTICAL or Gravity.START
-            x = 10
+            ).apply {
+                gravity = Gravity.CENTER_VERTICAL or Gravity.START
+                x = 10
+            }
+            windowManager?.addView(bubble, params)
+        } catch (_: Throwable) {
+            bubble = null
+            windowManager = null
+            stopSelf()
         }
-        windowManager?.addView(bubble, params)
     }
 
     override fun onDestroy() {
-        bubble?.let { windowManager?.removeView(it) }
+        try {
+            bubble?.let { windowManager?.removeView(it) }
+        } catch (_: Throwable) {
+            // The system may already have removed the overlay during shutdown.
+        }
         bubble = null
         windowManager = null
         super.onDestroy()

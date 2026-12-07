@@ -240,7 +240,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     return;
                   }
                   final enabled = await LiveTranslationService.setLiveTranslationEnabled(value);
-                  if (mounted) setState(() => _liveTranslation = enabled || value);
+                  if (mounted) {
+                    setState(() => _liveTranslation = value && enabled);
+                    if (value && !enabled) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('تعذر تشغيل المساعد العائم. تم إبقاء الترجمة الحية متوقفة لحماية التطبيق.')),
+                      );
+                    }
+                  }
                   await _save();
                 },
               ),
