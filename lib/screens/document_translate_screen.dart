@@ -1,11 +1,13 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/theme.dart';
 import '../services/document_service.dart';
 import '../services/document_translation_job_service.dart';
+import '../services/native_export_service.dart';
 import '../widgets/gradient_background.dart';
 import '../widgets/language_selector.dart';
 
@@ -22,6 +24,7 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
   String _targetLang = 'ar';
   String _status = '';
   bool _working = false;
+  bool _exporting = false;
   bool _loadingJobs = true;
   int _previewPage = 0;
   DocumentTranslationJob? _job;
@@ -250,23 +253,47 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
 
   Future<void> _shareText() async {
     final job = _job;
-    if (job == null || job.completedChunks == 0) return;
+    if (job == null || job.completedChunks == 0 || _exporting) return;
+    setState(() {
+      _exporting = true;
+      _status = 'جارٍ إنشاء ملف TXT داخل مجلد تصدير ترجمان برو…';
+    });
     try {
       final file = await DocumentTranslationJobService.exportPartialResult(job.id);
+      if (!await file.exists() || await file.length() == 0) {
+        throw StateError('تم إنشاء ملف فارغ؛ لم تُقرأ المقاطع المحفوظة.');
+      }
+      final saved = await NativeExportService.saveToDevice(
+        path: file.path,
+        fileName: p.basename(file.path),
+        mimeType: 'text/plain',
+      );
+      if (saved) {
+        if (mounted) _showMessage('تم حفظ ملف TXT على الهاتف بنجاح.');
+        return;
+      }
       await Share.shareXFiles(
-        [XFile(file.path)],
+        [XFile(file.path, mimeType: 'text/plain')],
+        subject: 'ترجمة ${job.fileName}',
         text: job.isComplete
             ? 'الترجمة المكتملة من ترجمان برو'
             : 'ترجمة جزئية محفوظة: ${job.completedChunks} من ${job.totalChunks} مقطع',
       );
+      if (mounted) _showMessage('تم تجهيز ملف TXT وفتح خيارات الحفظ والمشاركة.');
     } catch (error) {
       _showMessage('تعذر إنشاء الملف النصي: $error');
+    } finally {
+      if (mounted) setState(() => _exporting = false);
     }
   }
 
   Future<void> _sharePdf() async {
     final job = _job;
-    if (job == null || job.completedChunks == 0) return;
+    if (job == null || job.completedChunks == 0 || _exporting) return;
+    setState(() {
+      _exporting = true;
+      _status = 'جارٍ إنشاء ملف PDF…';
+    });
     try {
       final textFile =
           await DocumentTranslationJobService.exportPartialResult(job.id);
@@ -278,12 +305,28 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
         await textFile.readAsString(),
         '${job.fileName}_${job.targetLang}',
       );
+      if (!await pdf.exists() || await pdf.length() == 0) {
+        throw StateError('تم إنشاء ملف PDF فارغ.');
+      }
+      final saved = await NativeExportService.saveToDevice(
+        path: pdf.path,
+        fileName: p.basename(pdf.path),
+        mimeType: 'application/pdf',
+      );
+      if (saved) {
+        if (mounted) _showMessage('تم حفظ ملف PDF على الهاتف بنجاح.');
+        return;
+      }
       await Share.shareXFiles(
-        [XFile(pdf.path)],
+        [XFile(pdf.path, mimeType: 'application/pdf')],
+        subject: 'ترجمة ${job.fileName} بصيغة PDF',
         text: 'الترجمة بصيغة PDF من ترجمان برو',
       );
+      if (mounted) _showMessage('تم تجهيز ملف PDF وفتح خيارات الحفظ والمشاركة.');
     } catch (error) {
       _showMessage('تعذر إنشاء ملف PDF: $error');
+    } finally {
+      if (mounted) setState(() => _exporting = false);
     }
   }
 
@@ -538,14 +581,14 @@ class _DocumentTranslateScreenState extends State<DocumentTranslateScreen> {
                               ),
                             if (job.completedChunks > 0) ...[
                               OutlinedButton.icon(
-                                onPressed: _shareText,
+                                onPressed: _exporting ? null : _shareText,
                                 icon: const Icon(Icons.description_rounded),
-                                label: const Text('تصدير TXT'),
+                                label: Text(_exporting ? 'جارٍ التصدير…' : 'تصدير TXT'),
                               ),
                               OutlinedButton.icon(
-                                onPressed: _sharePdf,
+                                onPressed: _exporting ? null : _sharePdf,
                                 icon: const Icon(Icons.picture_as_pdf_rounded),
-                                label: const Text('تصدير PDF'),
+                                label: Text(_exporting ? 'جارٍ التصدير…' : 'تصدير PDF'),
                               ),
                             ],
                           ],
